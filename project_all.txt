@@ -1,0 +1,955 @@
+
+===== C:\Java\qa\bank_rest_qa\.idea\compiler.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="bank_rest_qa" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>
+
+===== C:\Java\qa\bank_rest_qa\.idea\encodings.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
+
+===== C:\Java\qa\bank_rest_qa\.idea\jarRepositories.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+  </component>
+</project>
+
+===== C:\Java\qa\bank_rest_qa\.idea\misc.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_19" default="true" project-jdk-name="19" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>
+
+===== C:\Java\qa\bank_rest_qa\.idea\workspace.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5e949c28-69c1-49fa-bebf-8b6621f8ec0f" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3LcIsH6qA8jxkoePuUGDkmc2kju" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.AuthTest.loginTest.executor": "Run",
+    "JUnit.CardTest.getCardsTest.executor": "Run",
+    "JUnit.CardTest.sendPutRequest.executor": "Run",
+    "JUnit.PersonFaker.generatePerson.executor": "Run",
+    "JUnit.TransferTest.checkTransferWithoutAuth.executor": "Run",
+    "JUnit.TransferTest.shouldRejectTransferWhenInsufficientFunds.executor": "Run",
+    "JUnit.TransferTest.successTransfer.executor": "Run",
+    "JUnit.UserTest.getUser.executor": "Run",
+    "JUnit.UserTest.getUserTest.executor": "Run",
+    "JUnit.UserTest.userCreationSuccessTest.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="api.dto" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.UserTest.userCreationSuccessTest">
+    <configuration name="TransferTest.checkTransferWithoutAuth" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.TransferTest" />
+      <option name="METHOD_NAME" value="checkTransferWithoutAuth" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TransferTest.shouldRejectTransferWhenInsufficientFunds" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.TransferTest" />
+      <option name="METHOD_NAME" value="shouldRejectTransferWhenInsufficientFunds" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TransferTest.successTransfer" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.TransferTest" />
+      <option name="METHOD_NAME" value="successTransfer" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserTest.getUser" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.UserTest" />
+      <option name="METHOD_NAME" value="getUser" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserTest.userCreationSuccessTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.UserTest" />
+      <option name="METHOD_NAME" value="userCreationSuccessTest" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.UserTest.userCreationSuccessTest" />
+        <item itemvalue="JUnit.UserTest.getUser" />
+        <item itemvalue="JUnit.TransferTest.checkTransferWithoutAuth" />
+        <item itemvalue="JUnit.TransferTest.shouldRejectTransferWhenInsufficientFunds" />
+        <item itemvalue="JUnit.TransferTest.successTransfer" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26830.84" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.26830.84" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5e949c28-69c1-49fa-bebf-8b6621f8ec0f" name="Changes" comment="" />
+      <created>1793747136197</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793747136197</updated>
+      <workItem from="1793747137368" duration="26380000" />
+      <workItem from="1794394433925" duration="8105000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\client\AuthClient.java =====
+
+package api.client;
+
+import api.dto.AuthResponse;
+import api.dto.LoginRequest;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
+
+public class AuthClient {
+
+    public Response auth(LoginRequest loginRequest) {
+        return given()
+                .contentType(ContentType.JSON)
+                .body(loginRequest)
+                .when()
+                .post("/api/auth/login");
+    }
+
+//    public Response logout(String refreshToken) {
+//        return
+//    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\client\CardClient.java =====
+
+package api.client;
+
+import api.dto.TransferRequest;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
+
+public class CardClient {
+
+    public Response makeTransfer(String token, TransferRequest transferRequest) {
+
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .body(transferRequest)
+                .when()
+                .put("/api/cards/transfer");
+    }
+
+    public Response getCard(String token, long id) {
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .when()
+                .get("/api/cards/" + id);
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\client\SpecBuilder.java =====
+
+package api.client;
+
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.filter.log.LogDetail;
+import io.restassured.specification.ResponseSpecification;
+
+import static io.restassured.RestAssured.given;
+
+public class SpecBuilder {
+
+    public static ResponseSpecification spec(int statusCode) {
+        return new ResponseSpecBuilder().log(LogDetail.ALL).expectStatusCode(statusCode).build();
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\client\UserClient.java =====
+
+package api.client;
+
+import api.dto.CreateUserRequest;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
+
+public class UserClient {
+
+    public Response createUser(CreateUserRequest createUserRequest) {
+        return given()
+                .contentType(ContentType.JSON)
+                .body(createUserRequest)
+                .when()
+                .post("/api/users");
+    }
+
+    public Response getUserById(String token, long id) {
+        return given()
+                .contentType(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .when()
+                .get("/api/users/" + id);
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\data\PersonFaker.java =====
+
+package api.data;
+
+import com.github.javafaker.Address;
+import com.github.javafaker.Faker;
+import org.junit.jupiter.api.Test;
+
+public class PersonFaker {
+
+    @Test
+    public void generatePerson() {
+        Faker faker = new Faker();
+
+        Address address = faker.address();
+        String firstname = faker.name().firstName();
+        String lastname = faker.name().lastName();
+        System.out.println(firstname + " " + lastname);
+        System.out.println(address.city());
+    }
+
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\AuthResponse.java =====
+
+package api.dto;
+
+public class AuthResponse {
+    String accessToken;
+    String refreshToken;
+
+    public AuthResponse(String accessToken, String refreshToken) {
+        this.accessToken = accessToken;
+        this.refreshToken = refreshToken;
+    }
+
+    public AuthResponse() {
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public void setRefreshToken(String refreshToken) {
+        this.refreshToken = refreshToken;
+    }
+
+    @Override
+    public String toString() {
+        return "AuthResponse{" +
+                "accessToken='" + accessToken + '\'' +
+                ", refreshToken='" + refreshToken + '\'' +
+                '}';
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\CreateUserRequest.java =====
+
+package api.dto;
+
+import java.time.LocalDate;
+
+public class CreateUserRequest {
+
+    String firstname;
+    String lastname;
+    LocalDate birthDate;
+    String email;
+    String password;
+    Role role;
+
+    public CreateUserRequest(String firstname, String lastname, LocalDate birthDate, String email, String password, Role role) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.birthDate = birthDate;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return "CreateUserRequest{" +
+                "firstname='" + firstname + '\'' +
+                ", lastname='" + lastname + '\'' +
+                ", birthDate=" + birthDate +
+                ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                ", role=" + role +
+                '}';
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\LoginRequest.java =====
+
+package api.dto;
+
+public class LoginRequest {
+    String username;
+    String password;
+
+    public LoginRequest(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public LoginRequest() {
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    @Override
+    public String toString() {
+        return "LoginRequest{" +
+                "username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                '}';
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\Role.java =====
+
+package api.dto;
+
+public enum Role {
+    USER, ADMIN
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\TransferRequest.java =====
+
+package api.dto;
+
+import java.math.BigDecimal;
+
+public class TransferRequest {
+    Long fromCardId;
+    Long toCardId;
+    BigDecimal amount;
+    Long userId;
+
+    public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount, Long userId) {
+        this.fromCardId = fromCardId;
+        this.toCardId = toCardId;
+        this.amount = amount;
+        this.userId = userId;
+    }
+
+    public TransferRequest() {
+    }
+
+    public Long getFromCardId() {
+        return fromCardId;
+    }
+
+    public void setFromCardId(Long fromCardId) {
+        this.fromCardId = fromCardId;
+    }
+
+    public Long getToCardId() {
+        return toCardId;
+    }
+
+    public void setToCardId(Long toCardId) {
+        this.toCardId = toCardId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\test\AuthTest.java =====
+
+package api.test;
+
+import api.dto.AuthResponse;
+import api.dto.LoginRequest;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static io.restassured.RestAssured.given;
+
+public class AuthTest {
+
+    @BeforeEach
+    public void beoreEach() {
+        RestAssured.baseURI = "http://localhost:8080";
+
+    }
+
+    @Test
+    public void loginTest() {
+        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
+
+        AuthResponse authResponse = given()
+                .contentType(ContentType.JSON)
+                .body(loginRequest)
+                .when()
+                .post("/api/auth/login")
+                .then()
+                .statusCode(200)
+                .log().all()
+                .extract().as(AuthResponse.class);
+
+
+
+        System.out.println(authResponse);
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\test\CardTest.java =====
+
+package api.test;
+
+import api.client.AuthClient;
+import api.client.CardClient;
+import api.client.SpecBuilder;
+import api.dto.AuthResponse;
+import api.dto.LoginRequest;
+import api.dto.TransferRequest;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static io.restassured.RestAssured.given;
+
+public class CardTest {
+
+    public CardClient cardClient = new CardClient();
+    public AuthClient authClient = new AuthClient();
+    public AuthResponse accessKey;
+
+    @BeforeEach
+    public void setup() {
+
+        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
+        accessKey = authClient.auth(loginRequest)
+                .then()
+
+                .spec(SpecBuilder.spec(200))
+                .extract().as(AuthResponse.class);
+
+    }
+
+
+
+
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\test\TransferTest.java =====
+
+package api.test;
+
+import api.client.AuthClient;
+import api.client.CardClient;
+import api.client.SpecBuilder;
+import api.dto.AuthResponse;
+import api.dto.LoginRequest;
+import api.dto.TransferRequest;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static io.restassured.RestAssured.given;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class TransferTest {
+    public CardClient cardClient = new CardClient();
+    public AuthClient authClient = new AuthClient();
+    public AuthResponse accessKey;
+
+    @BeforeEach
+    public void beforeEach() {
+        RestAssured.baseURI = "http://localhost:8080";
+        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
+        accessKey = authClient.auth(loginRequest)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().as(AuthResponse.class);
+    }
+
+    @Test
+    public void successTransfer() {
+
+        long userId = 1L;
+        BigDecimal amount = new BigDecimal(100);
+        long fromCardId = 4L;
+        long toCardId = 5L;
+
+        TransferRequest transferRequest = new TransferRequest(
+                fromCardId,
+                toCardId,
+                amount,
+                userId
+        );
+
+
+        BigDecimal senderBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
+
+        BigDecimal recipientBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
+
+
+
+        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
+                .then()
+                .spec(SpecBuilder.spec(204));
+
+
+        BigDecimal senderBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
+
+        BigDecimal recipientBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
+
+        assertEquals(senderBalanceBeforeTransfer.subtract(amount), senderBalanceAfterTransfer);
+        assertEquals(recipientBalanceBeforeTransfer.add(amount),recipientBalanceAfterTransfer);
+
+
+    }
+
+    @Test
+    public void shouldRejectTransferWhenInsufficientFunds() {
+        long userId = 1L;
+        BigDecimal amount = new BigDecimal(2000000);
+        long fromCardId = 4L;
+        long toCardId = 5L;
+
+        TransferRequest transferRequest = new TransferRequest(
+                fromCardId,
+                toCardId,
+                amount,
+                userId
+        );
+
+
+        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
+                .then()
+                .spec(SpecBuilder.spec(400))
+                .body("title", Matchers.equalTo("Insufficient Funds"));
+
+    }
+
+    @Test
+    public void checkTransferWithoutAuth() {
+        long userId = 1L;
+        BigDecimal amount = new BigDecimal(100);
+        long fromCardId = 4L;
+        long toCardId = 5L;
+
+        TransferRequest transferRequest = new TransferRequest(
+                fromCardId,
+                toCardId,
+                amount,
+                userId
+        );
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(transferRequest)
+                .when()
+                .put("/api/cards/transfer")
+                .then()
+                .spec(SpecBuilder.spec(403));
+    }
+
+
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\test\UserTest.java =====
+
+package api.test;
+
+import api.client.AuthClient;
+import api.client.SpecBuilder;
+import api.client.UserClient;
+import api.dto.AuthResponse;
+import api.dto.CreateUserRequest;
+import api.dto.LoginRequest;
+import api.dto.Role;
+import com.github.javafaker.Faker;
+import io.restassured.RestAssured;
+
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+
+
+public class UserTest {
+
+    private UserClient userClient = new UserClient();
+    private AuthClient authClient = new AuthClient();
+
+
+    @BeforeEach
+    public void beoreEach() {
+        RestAssured.baseURI = "http://localhost:8080";
+
+    }
+
+    @Test
+    public void userCreationSuccessTest() {
+        Faker faker = new Faker();
+
+        CreateUserRequest createUserRequest = new CreateUserRequest(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
+                faker.internet().emailAddress(),
+                "123",
+                Role.USER
+        );
+
+        userClient.createUser(createUserRequest)
+                .then()
+                .spec(SpecBuilder.spec(201))
+                .body("firstname", Matchers.equalTo(createUserRequest.getFirstname()))
+                .body("lastname", Matchers.equalTo(createUserRequest.getLastname()))
+                .body("email", Matchers.equalTo(createUserRequest.getEmail()));
+
+    }
+
+    @Test
+    public void getUser (){
+        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
+        long userId = 1L;
+
+        AuthResponse authResponse = authClient.auth(loginRequest)
+                .then()
+                .statusCode(200)
+                .log().all()
+                .extract().as(AuthResponse.class);
+
+        userClient.getUserById(authResponse.getAccessToken(), userId)
+                .then()
+                .log().all()
+                .body("firstname", Matchers.equalTo("Jonh"))
+                .body("lastname", Matchers.equalTo("Smith"));
+
+    }
+}
+
+
+===== C:\Java\qa\bank_rest_qa\pom.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>bank_rest_qa</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>19</maven.compiler.source>
+        <maven.compiler.target>19</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>6.2.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>3.2.4</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.github.javafaker/javafaker -->
+        <dependency>
+            <groupId>com.github.javafaker</groupId>
+            <artifactId>javafaker</artifactId>
+            <version>1.0.2</version>
+            <scope>compile</scope>
+        </dependency>
+
+    </dependencies>
+
+
+</project>
