@@ -2,79 +2,122 @@ package api.test;
 
 import api.client.AuthClient;
 import api.client.CardClient;
-import api.client.SpecBuilder;
-import api.dto.AuthResponse;
-import api.dto.LoginRequest;
-import api.dto.TransferRequest;
+import api.client.Specs;
+import api.client.UserClient;
+import api.dto.*;
+import com.github.javafaker.CreditCardType;
+import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import org.hamcrest.Matchers;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneId;
 
-import static io.restassured.RestAssured.given;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TransferTest {
-    public CardClient cardClient = new CardClient();
-    public AuthClient authClient = new AuthClient();
-    public AuthResponse accessKey;
+    private CardClient cardClient = new CardClient();
+    private AuthClient authClient = new AuthClient();
+    private UserClient userClient = new UserClient();
+    private Faker faker = new Faker();
+    private long userId;
+    private long fromCardId;
+    private long toCardId;
+    private AuthResponse accessKey;
+
 
     @BeforeEach
     public void beforeEach() {
         RestAssured.baseURI = "http://localhost:8080";
 
-        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
-        accessKey = authClient.auth(loginRequest)
+        CreateUserRequest createUserRequest = new CreateUserRequest(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
+                faker.internet().emailAddress(),
+                "123",
+                Role.ADMIN
+        );
+
+        userId = userClient.createUser(createUserRequest)
                 .then()
-                .spec(SpecBuilder.spec(200))
+                .spec(Specs.spec(201))
+                .extract().jsonPath().getLong("id");
+
+        accessKey = authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
+                .then()
+                .spec(Specs.spec(200))
                 .extract().as(AuthResponse.class);
+
+        CreateCardRequest senderCard = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.now().plusYears(3),
+                new BigDecimal(10000),
+                Status.ACTIVE,
+                userId
+        );
+        CreateCardRequest recipientCard = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.now().plusYears(3),
+                new BigDecimal(5000),
+                Status.ACTIVE,
+                userId
+        );
+
+        fromCardId = createdCard(accessKey.getAccessToken(), senderCard);
+        toCardId = createdCard(accessKey.getAccessToken(), recipientCard);
+
+    }
+
+    @AfterEach
+    void tearDown() {
+        if(accessKey != null) {
+            cardClient.deleteCard(accessKey.getAccessToken(), fromCardId)
+                    .then()
+                    .spec(Specs.spec(204));
+            cardClient.deleteCard(accessKey.getAccessToken(), toCardId)
+                    .then()
+                    .spec(Specs.spec(204));
+            userClient.deleteUser(accessKey.getAccessToken(), userId)
+                    .then()
+                    .spec(Specs.spec(204));
+        }
+    }
+
+    private long createdCard(String token, CreateCardRequest createCardRequest) {
+        return cardClient.createCard(token, createCardRequest)
+                .then()
+                .spec(Specs.spec(201))
+                .extract().jsonPath().getLong("id");
+    }
+
+    private BigDecimal getBalance(String token, long id) {
+        return cardClient.getCard(token, id)
+                .then()
+                .spec(Specs.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
     }
 
     @Test
     public void successTransfer() {
 
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(100);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
+        BigDecimal senderBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), toCardId);
 
-
-        BigDecimal senderBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
+        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
-
-        BigDecimal recipientBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
+                .spec(Specs.spec(204));
 
 
-
-        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
-                .then()
-                .spec(SpecBuilder.spec(204));
-
-
-        BigDecimal senderBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
-
-        BigDecimal recipientBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
+        BigDecimal senderBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), toCardId);
 
         assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
         assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
@@ -85,44 +128,24 @@ public class TransferTest {
 
     @Test
     public void shouldRejectTransferWhenInsufficientFunds() {
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(2000000);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
-
-
-        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
+        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
-                .spec(SpecBuilder.spec(400))
-                .body("title", Matchers.equalTo("Insufficient Funds"));
+                .spec(Specs.spec(400))
+                .body("title", Matchers.equalTo("Insufficient funds"));
 
     }
 
     @Test
     public void checkTransferWithoutAuth() {
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(100);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
-
-        cardClient.makeTransferWithoutAuth(transferRequest)
+        cardClient.makeTransferWithoutAuth(new TransferRequest(fromCardId, toCardId, amount))
                 .then()
-                .spec(SpecBuilder.spec(403));
+                .spec(Specs.spec(403));
     }
+
 
 
 }

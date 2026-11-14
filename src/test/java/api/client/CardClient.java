@@ -1,5 +1,6 @@
 package api.client;
 
+import api.dto.CreateCardRequest;
 import api.dto.TransferRequest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -15,7 +16,7 @@ public class CardClient {
                 .contentType(ContentType.JSON)
                 .body(transferRequest)
                 .when()
-                .put("/api/cards/transfer");
+                .post("/api/cards/transfer");
     }
 
     public Response makeTransferWithoutAuth(TransferRequest transferRequest) {
@@ -32,5 +33,22 @@ public class CardClient {
                 .contentType(ContentType.JSON)
                 .when()
                 .get("/api/cards/" + id);
+    }
+
+    public Response createCard(String token, CreateCardRequest createCardRequest) {
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .body(createCardRequest)
+                .when()
+                .post("/api/cards");
+    }
+
+    public Response deleteCard(String token, long id) {
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .when()
+                .delete("/api/cards/" + id);
     }
 }

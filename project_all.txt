@@ -65,6 +65,15 @@
   </component>
 </project>
 
+===== C:\Java\qa\bank_rest_qa\.idea\vcs.xml =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+  </component>
+</project>
+
 ===== C:\Java\qa\bank_rest_qa\.idea\workspace.xml =====
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -73,7 +82,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5e949c28-69c1-49fa-bebf-8b6621f8ec0f" name="Changes" comment="" />
+    <list default="true" id="5e949c28-69c1-49fa-bebf-8b6621f8ec0f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/test/java/api/dto/CreateCardRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/api/dto/Status.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/project_all.txt" beforeDir="false" afterPath="$PROJECT_DIR$/project_all.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/client/CardClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/client/CardClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/client/UserClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/client/UserClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/dto/TransferRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/dto/TransferRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/test/AuthTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/test/AuthTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/test/TransferTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/test/TransferTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/test/UserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/test/UserTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -82,11 +101,26 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Enum" />
         <option value="Class" />
+        <option value="Enum" />
       </list>
     </option>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "alexkor05"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/alexkor05/bank_rest_qa.git&quot;,
+    &quot;accountId&quot;: &quot;82a654fe-c126-4b93-87a8-11a3c9f97f87&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -97,7 +131,9 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.AuthTest.dummyTest.executor": "Run",
     "JUnit.AuthTest.loginTest.executor": "Run",
+    "JUnit.AuthTest.shouldReturn401WhenPasswordIsWrong.executor": "Run",
     "JUnit.CardTest.getCardsTest.executor": "Run",
     "JUnit.CardTest.sendPutRequest.executor": "Run",
     "JUnit.PersonFaker.generatePerson.executor": "Run",
@@ -106,9 +142,12 @@
     "JUnit.TransferTest.successTransfer.executor": "Run",
     "JUnit.UserTest.getUser.executor": "Run",
     "JUnit.UserTest.getUserTest.executor": "Run",
+    "JUnit.UserTest.shouldReturnErrorWhenEmailAlreadyExists.executor": "Run",
     "JUnit.UserTest.userCreationSuccessTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -123,7 +162,39 @@
       <recent name="api.dto" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.UserTest.userCreationSuccessTest">
+  <component name="RunManager" selected="JUnit.UserTest.shouldReturnErrorWhenEmailAlreadyExists">
+    <configuration name="AuthTest.loginTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.AuthTest" />
+      <option name="METHOD_NAME" value="loginTest" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AuthTest.shouldReturn401WhenPasswordIsWrong" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="bank_rest_qa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.test" />
+      <option name="MAIN_CLASS_NAME" value="api.test.AuthTest" />
+      <option name="METHOD_NAME" value="shouldReturn401WhenPasswordIsWrong" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TransferTest.checkTransferWithoutAuth" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="bank_rest_qa" />
       <extension name="coverage">
@@ -156,23 +227,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TransferTest.successTransfer" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="bank_rest_qa" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="api.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="api.test" />
-      <option name="MAIN_CLASS_NAME" value="api.test.TransferTest" />
-      <option name="METHOD_NAME" value="successTransfer" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserTest.getUser" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="UserTest.shouldReturnErrorWhenEmailAlreadyExists" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="bank_rest_qa" />
       <extension name="coverage">
         <pattern>
@@ -182,23 +237,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="api.test" />
       <option name="MAIN_CLASS_NAME" value="api.test.UserTest" />
-      <option name="METHOD_NAME" value="getUser" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserTest.userCreationSuccessTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="bank_rest_qa" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="api.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="api.test" />
-      <option name="MAIN_CLASS_NAME" value="api.test.UserTest" />
-      <option name="METHOD_NAME" value="userCreationSuccessTest" />
+      <option name="METHOD_NAME" value="shouldReturnErrorWhenEmailAlreadyExists" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -206,11 +245,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.UserTest.userCreationSuccessTest" />
-        <item itemvalue="JUnit.UserTest.getUser" />
-        <item itemvalue="JUnit.TransferTest.checkTransferWithoutAuth" />
+        <item itemvalue="JUnit.UserTest.shouldReturnErrorWhenEmailAlreadyExists" />
+        <item itemvalue="JUnit.AuthTest.shouldReturn401WhenPasswordIsWrong" />
+        <item itemvalue="JUnit.AuthTest.loginTest" />
         <item itemvalue="JUnit.TransferTest.shouldRejectTransferWhenInsufficientFunds" />
-        <item itemvalue="JUnit.TransferTest.successTransfer" />
+        <item itemvalue="JUnit.TransferTest.checkTransferWithoutAuth" />
       </list>
     </recent_temporary>
   </component>
@@ -230,7 +269,9 @@
       <option name="presentableId" value="Default" />
       <updated>1793747136197</updated>
       <workItem from="1793747137368" duration="26380000" />
-      <workItem from="1794394433925" duration="8105000" />
+      <workItem from="1794394433925" duration="14315000" />
+      <workItem from="1794565798511" duration="1955000" />
+      <workItem from="1794568125521" duration="15686000" />
     </task>
     <servers />
   </component>
@@ -243,7 +284,7 @@
 
 package api.client;
 
-import api.dto.AuthResponse;
+
 import api.dto.LoginRequest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -260,9 +301,7 @@ public class AuthClient {
                 .post("/api/auth/login");
     }
 
-//    public Response logout(String refreshToken) {
-//        return
-//    }
+
 }
 
 
@@ -270,6 +309,7 @@ public class AuthClient {
 
 package api.client;
 
+import api.dto.CreateCardRequest;
 import api.dto.TransferRequest;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -288,12 +328,37 @@ public class CardClient {
                 .put("/api/cards/transfer");
     }
 
+    public Response makeTransferWithoutAuth(TransferRequest transferRequest) {
+        return given()
+                .contentType(ContentType.JSON)
+                .body(transferRequest)
+                .when()
+                .post("/api/cards/transfer");
+    }
+
     public Response getCard(String token, long id) {
         return given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON)
                 .when()
                 .get("/api/cards/" + id);
+    }
+
+    public Response createCard(String token, CreateCardRequest createCardRequest) {
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .body(createCardRequest)
+                .when()
+                .post("/api/cards");
+    }
+
+    public Response deleteCard(String token, long id) {
+        return given()
+                .header("Authorization", "Bearer " + token)
+                .contentType(ContentType.JSON)
+                .when()
+                .delete("/api/cards/" + id);
     }
 }
 
@@ -306,7 +371,6 @@ import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.ResponseSpecification;
 
-import static io.restassured.RestAssured.given;
 
 public class SpecBuilder {
 
@@ -343,30 +407,14 @@ public class UserClient {
                 .when()
                 .get("/api/users/" + id);
     }
-}
 
-
-===== C:\Java\qa\bank_rest_qa\src\test\java\api\data\PersonFaker.java =====
-
-package api.data;
-
-import com.github.javafaker.Address;
-import com.github.javafaker.Faker;
-import org.junit.jupiter.api.Test;
-
-public class PersonFaker {
-
-    @Test
-    public void generatePerson() {
-        Faker faker = new Faker();
-
-        Address address = faker.address();
-        String firstname = faker.name().firstName();
-        String lastname = faker.name().lastName();
-        System.out.println(firstname + " " + lastname);
-        System.out.println(address.city());
+    public Response deleteUser(String token, long id) {
+        return given()
+                .contentType(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .when()
+                .delete("/api/users/" + id);
     }
-
 }
 
 
@@ -412,6 +460,70 @@ public class AuthResponse {
 }
 
 
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\CreateCardRequest.java =====
+
+package api.dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public class CreateCardRequest {
+    String cardNumber;
+    LocalDate expiryDate;
+    BigDecimal balance;
+    Status status;
+    Long userId;
+
+    public CreateCardRequest(String cardNumber, LocalDate expiryDate, BigDecimal balance, Status status, Long userId) {
+        this.cardNumber = cardNumber;
+        this.expiryDate = expiryDate;
+        this.balance = balance;
+        this.status = status;
+        this.userId = userId;
+    }
+
+    public String getCardNumber() {
+        return cardNumber;
+    }
+
+    public void setCardNumber(String cardNumber) {
+        this.cardNumber = cardNumber;
+    }
+
+    public LocalDate getExpiryDate() {
+        return expiryDate;
+    }
+
+    public void setExpiryDate(LocalDate expiryDate) {
+        this.expiryDate = expiryDate;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+}
+
+
 ===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\CreateUserRequest.java =====
 
 package api.dto;
@@ -436,17 +548,7 @@ public class CreateUserRequest {
         this.role = role;
     }
 
-    @Override
-    public String toString() {
-        return "CreateUserRequest{" +
-                "firstname='" + firstname + '\'' +
-                ", lastname='" + lastname + '\'' +
-                ", birthDate=" + birthDate +
-                ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
-                ", role=" + role +
-                '}';
-    }
+
 
     public String getFirstname() {
         return firstname;
@@ -530,13 +632,6 @@ public class LoginRequest {
         this.password = password;
     }
 
-    @Override
-    public String toString() {
-        return "LoginRequest{" +
-                "username='" + username + '\'' +
-                ", password='" + password + '\'' +
-                '}';
-    }
 }
 
 
@@ -546,6 +641,15 @@ package api.dto;
 
 public enum Role {
     USER, ADMIN
+}
+
+
+===== C:\Java\qa\bank_rest_qa\src\test\java\api\dto\Status.java =====
+
+package api.dto;
+
+public enum Status {
+    ACTIVE, BLOCKED, EXPIRED
 }
 
 
@@ -559,13 +663,12 @@ public class TransferRequest {
     Long fromCardId;
     Long toCardId;
     BigDecimal amount;
-    Long userId;
 
-    public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount, Long userId) {
+    public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount) {
         this.fromCardId = fromCardId;
         this.toCardId = toCardId;
         this.amount = amount;
-        this.userId = userId;
+
     }
 
     public TransferRequest() {
@@ -595,13 +698,6 @@ public class TransferRequest {
         this.amount = amount;
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
 }
 
 
@@ -609,10 +705,12 @@ public class TransferRequest {
 
 package api.test;
 
+import api.client.AuthClient;
+import api.client.Specs;
 import api.dto.AuthResponse;
 import api.dto.LoginRequest;
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -620,30 +718,41 @@ import static io.restassured.RestAssured.given;
 
 public class AuthTest {
 
+    private AuthClient authClient = new AuthClient();
+
+
     @BeforeEach
-    public void beoreEach() {
+    public void beforeEach() {
         RestAssured.baseURI = "http://localhost:8080";
 
     }
 
     @Test
-    public void loginTest() {
+    void shouldReturnTokensWhenCredentialsAreValid() {
         LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
 
-        AuthResponse authResponse = given()
-                .contentType(ContentType.JSON)
-                .body(loginRequest)
-                .when()
-                .post("/api/auth/login")
+        AuthResponse authResponse = authClient.auth(loginRequest)
                 .then()
                 .statusCode(200)
                 .log().all()
                 .extract().as(AuthResponse.class);
-
-
-
-        System.out.println(authResponse);
+        Assertions.assertNotNull(authResponse.getAccessToken());
+        Assertions.assertNotNull(authResponse.getRefreshToken());
     }
+
+    @Test
+    void shouldReturn401WhenPasswordIsWrong() {
+        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "www");
+
+        authClient.auth(loginRequest)
+                .then()
+                .spec(SpecBuilder.spec(401));
+
+    }
+
+
+
+
 }
 
 
@@ -653,7 +762,7 @@ package api.test;
 
 import api.client.AuthClient;
 import api.client.CardClient;
-import api.client.SpecBuilder;
+import api.client.Specs;
 import api.dto.AuthResponse;
 import api.dto.LoginRequest;
 import api.dto.TransferRequest;
@@ -694,129 +803,152 @@ package api.test;
 
 import api.client.AuthClient;
 import api.client.CardClient;
-import api.client.SpecBuilder;
-import api.dto.AuthResponse;
-import api.dto.LoginRequest;
-import api.dto.TransferRequest;
+import api.client.Specs;
+import api.client.UserClient;
+import api.dto.*;
+import com.github.javafaker.CreditCardType;
+import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import org.hamcrest.Matchers;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.concurrent.TimeUnit;
 
-import static io.restassured.RestAssured.given;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TransferTest {
-    public CardClient cardClient = new CardClient();
-    public AuthClient authClient = new AuthClient();
-    public AuthResponse accessKey;
+    private CardClient cardClient = new CardClient();
+    private AuthClient authClient = new AuthClient();
+    private UserClient userClient = new UserClient();
+    private Faker faker = new Faker();
+    private long userId;
+    private long fromCardId;
+    private long toCardId;
+    private AuthResponse accessKey;
+
 
     @BeforeEach
     public void beforeEach() {
         RestAssured.baseURI = "http://localhost:8080";
-        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
-        accessKey = authClient.auth(loginRequest)
+
+        CreateUserRequest createUserRequest = new CreateUserRequest(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
+                faker.internet().emailAddress(),
+                "123",
+                Role.ADMIN
+        );
+
+        userId = userClient.createUser(createUserRequest)
+                .then()
+                .spec(SpecBuilder.spec(201))
+                .extract().jsonPath().getLong("id");
+
+        accessKey = authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
                 .then()
                 .spec(SpecBuilder.spec(200))
                 .extract().as(AuthResponse.class);
+
+        CreateCardRequest senderCard = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.ofInstant(faker.date().future(1500, 365, TimeUnit.DAYS).toInstant(), ZoneId.systemDefault()),
+                new BigDecimal(10000),
+                Status.ACTIVE,
+                userId
+        );
+        CreateCardRequest recipientCard = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.ofInstant(faker.date().future(1500, 365, TimeUnit.DAYS).toInstant(), ZoneId.systemDefault()),
+                new BigDecimal(5000),
+                Status.ACTIVE,
+                userId
+        );
+
+        fromCardId = createdCard(accessKey.getAccessToken(), senderCard);
+        toCardId = createdCard(accessKey.getAccessToken(), recipientCard);
+
+    }
+
+    @AfterEach
+    void tearDown() {
+        if(accessKey != null) {
+            cardClient.deleteCard(accessKey.getAccessToken(), fromCardId)
+                    .then()
+                    .spec(SpecBuilder.spec(204));
+            cardClient.deleteCard(accessKey.getAccessToken(), toCardId)
+                    .then()
+                    .spec(SpecBuilder.spec(204));
+            userClient.deleteUser(accessKey.getAccessToken(), userId)
+                    .then()
+                    .spec(SpecBuilder.spec(204));
+        }
+    }
+
+    private long createdCard(String token, CreateCardRequest createCardRequest) {
+        return cardClient.createCard(token, createCardRequest)
+                .then()
+                .extract().jsonPath().getLong("id");
+    }
+
+    private BigDecimal getBalance(String token, long id) {
+        return cardClient.getCard(token, id)
+                .then()
+                .spec(SpecBuilder.spec(200))
+                .extract().jsonPath().getObject("balance", BigDecimal.class);
     }
 
     @Test
     public void successTransfer() {
 
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(100);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
+        BigDecimal senderBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), toCardId);
 
-
-        BigDecimal senderBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
-
-        BigDecimal recipientBalanceBeforeTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
-
-
-
-        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
+        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(SpecBuilder.spec(204));
 
 
-        BigDecimal senderBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), fromCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
+        BigDecimal senderBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), toCardId);
 
-        BigDecimal recipientBalanceAfterTransfer = cardClient.getCard(accessKey.getAccessToken(), toCardId)
-                .then()
-                .spec(SpecBuilder.spec(200))
-                .extract().jsonPath().getObject("balance", BigDecimal.class);
+        assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
+        assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
 
-        assertEquals(senderBalanceBeforeTransfer.subtract(amount), senderBalanceAfterTransfer);
-        assertEquals(recipientBalanceBeforeTransfer.add(amount),recipientBalanceAfterTransfer);
 
 
     }
 
     @Test
     public void shouldRejectTransferWhenInsufficientFunds() {
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(2000000);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
-
-
-        cardClient.makeTransfer(accessKey.getAccessToken(), transferRequest)
+        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(SpecBuilder.spec(400))
-                .body("title", Matchers.equalTo("Insufficient Funds"));
+                .body("title", Matchers.equalTo("Insufficient funds"));
 
     }
 
     @Test
     public void checkTransferWithoutAuth() {
-        long userId = 1L;
         BigDecimal amount = new BigDecimal(100);
-        long fromCardId = 4L;
-        long toCardId = 5L;
 
-        TransferRequest transferRequest = new TransferRequest(
-                fromCardId,
-                toCardId,
-                amount,
-                userId
-        );
-
-        given()
-                .contentType(ContentType.JSON)
-                .body(transferRequest)
-                .when()
-                .put("/api/cards/transfer")
+        cardClient.makeTransferWithoutAuth(new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(SpecBuilder.spec(403));
     }
+
 
 
 }
@@ -827,7 +959,7 @@ public class TransferTest {
 package api.test;
 
 import api.client.AuthClient;
-import api.client.SpecBuilder;
+import api.client.Specs;
 import api.client.UserClient;
 import api.dto.AuthResponse;
 import api.dto.CreateUserRequest;
@@ -843,21 +975,24 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
+import static org.hamcrest.Matchers.*;
+
 
 public class UserTest {
 
     private UserClient userClient = new UserClient();
     private AuthClient authClient = new AuthClient();
+    private Faker faker = new Faker();
 
 
     @BeforeEach
-    public void beoreEach() {
+    public void beforeEach() {
         RestAssured.baseURI = "http://localhost:8080";
 
     }
 
     @Test
-    public void userCreationSuccessTest() {
+    public void shouldCreateUserWhenDataIsValid() {
         Faker faker = new Faker();
 
         CreateUserRequest createUserRequest = new CreateUserRequest(
@@ -872,30 +1007,69 @@ public class UserTest {
         userClient.createUser(createUserRequest)
                 .then()
                 .spec(SpecBuilder.spec(201))
-                .body("firstname", Matchers.equalTo(createUserRequest.getFirstname()))
-                .body("lastname", Matchers.equalTo(createUserRequest.getLastname()))
-                .body("email", Matchers.equalTo(createUserRequest.getEmail()));
+                .body("firstname", equalTo(createUserRequest.getFirstname()))
+                .body("lastname", equalTo(createUserRequest.getLastname()))
+                .body("email", equalTo(createUserRequest.getEmail()));
 
     }
+
+//    @Test
+//    public void getUser (){
+//        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
+//        long userId = 1L;
+//
+//        AuthResponse authResponse = authClient.auth(loginRequest)
+//                .then()
+//                .statusCode(200)
+//                .log().all()
+//                .extract().as(AuthResponse.class);
+//
+//        userClient.getUserById(authResponse.getAccessToken(), userId)
+//                .then()
+//                .log().all()
+//                .spec(SpecBuilder.spec(200))
+//                .body("firstname", Matchers.equalTo("Jonh"))
+//                .body("lastname", Matchers.equalTo("Smith"));
+//
+//    }
 
     @Test
-    public void getUser (){
-        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
-        long userId = 1L;
+    void shouldReturnErrorWhenEmailAlreadyExists() {
 
-        AuthResponse authResponse = authClient.auth(loginRequest)
+        String email = faker.internet().emailAddress();
+
+        CreateUserRequest createUserRequest = new CreateUserRequest(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
+                email,
+                "123",
+                Role.ADMIN
+        );
+
+        long firstUserId = userClient.createUser(createUserRequest)
                 .then()
-                .statusCode(200)
-                .log().all()
+                .spec(SpecBuilder.spec(201))
+                .extract().jsonPath().getLong("id");
+
+        userClient.createUser(createUserRequest)
+                .then()
+                .spec(SpecBuilder.spec(400))
+                .body("title", equalTo("Email already exists"))
+                .body("email", equalTo(email));
+
+        AuthResponse authResponse = authClient.auth(new LoginRequest(email, "123"))
+                .then()
+                .spec(SpecBuilder.spec(200))
                 .extract().as(AuthResponse.class);
 
-        userClient.getUserById(authResponse.getAccessToken(), userId)
+        userClient.deleteUser(authResponse.getAccessToken(), firstUserId)
                 .then()
-                .log().all()
-                .body("firstname", Matchers.equalTo("Jonh"))
-                .body("lastname", Matchers.equalTo("Smith"));
+                .statusCode(anyOf(is(200), is(204), is(404)));
+
 
     }
+
 }
 
 
@@ -946,7 +1120,7 @@ public class UserTest {
             <groupId>com.github.javafaker</groupId>
             <artifactId>javafaker</artifactId>
             <version>1.0.2</version>
-            <scope>compile</scope>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

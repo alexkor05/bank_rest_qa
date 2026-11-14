@@ -2,14 +2,10 @@ package api.test;
 
 import api.client.AuthClient;
 import api.client.CardClient;
-import api.client.SpecBuilder;
+import api.client.Specs;
 import api.dto.AuthResponse;
 import api.dto.LoginRequest;
-import api.dto.TransferRequest;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
 
 import static io.restassured.RestAssured.given;
 
@@ -26,7 +22,7 @@ public class CardTest {
         accessKey = authClient.auth(loginRequest)
                 .then()
 
-                .spec(SpecBuilder.spec(200))
+                .spec(Specs.spec(200))
                 .extract().as(AuthResponse.class);
 
     }

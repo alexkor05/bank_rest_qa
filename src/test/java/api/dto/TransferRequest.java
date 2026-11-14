@@ -6,13 +6,12 @@ public class TransferRequest {
     Long fromCardId;
     Long toCardId;
     BigDecimal amount;
-    Long userId;
 
-    public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount, Long userId) {
+    public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount) {
         this.fromCardId = fromCardId;
         this.toCardId = toCardId;
         this.amount = amount;
-        this.userId = userId;
+
     }
 
     public TransferRequest() {
@@ -42,11 +41,4 @@ public class TransferRequest {
         this.amount = amount;
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
 }

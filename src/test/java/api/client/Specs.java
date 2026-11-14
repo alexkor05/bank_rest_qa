@@ -5,7 +5,7 @@ import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.ResponseSpecification;
 
 
-public class SpecBuilder {
+public class Specs {
 
     public static ResponseSpecification spec(int statusCode) {
         return new ResponseSpecBuilder().log(LogDetail.ALL).expectStatusCode(statusCode).build();

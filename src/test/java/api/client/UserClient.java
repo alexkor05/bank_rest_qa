@@ -23,4 +23,12 @@ public class UserClient {
                 .when()
                 .get("/api/users/" + id);
     }
+
+    public Response deleteUser(String token, long id) {
+        return given()
+                .contentType(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .when()
+                .delete("/api/users/" + id);
+    }
 }
