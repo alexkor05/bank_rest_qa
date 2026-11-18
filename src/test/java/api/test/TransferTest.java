@@ -9,38 +9,39 @@ import com.github.javafaker.CreditCardType;
 import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TransferTest {
-    private CardClient cardClient = new CardClient();
-    private AuthClient authClient = new AuthClient();
-    private UserClient userClient = new UserClient();
-    private Faker faker = new Faker();
-    private long adminId;
+    private final static String ADMIN_EMAIL = "test.admin@test.com";
+    private final static String ADMIN_PASSWORD = "123";
+    private static CardClient cardClient = new CardClient();
+    private static AuthClient authClient = new AuthClient();
+    private static UserClient userClient = new UserClient();
+    private static Faker faker = new Faker();
+    private static long adminId;
     private long fromCardId;
     private long toCardId;
-    private String adminToken;
+    private static String adminToken;
+    private List<Long> cardsToDelete;
 
-
-    @BeforeEach
-    public void beforeEach() {
+    @BeforeAll
+    static void init() {
         RestAssured.baseURI = "http://localhost:8080";
-
         CreateUserRequest createUserRequest = new CreateUserRequest(
                 faker.name().firstName(),
                 faker.name().lastName(),
                 LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
-                faker.internet().emailAddress(),
-                "123",
+                ADMIN_EMAIL,
+                ADMIN_PASSWORD,
                 Role.ADMIN
         );
 
@@ -54,14 +55,20 @@ public class TransferTest {
                 .spec(Specs.spec(200))
                 .extract().as(AuthResponse.class).getAccessToken();
 
-        CreateCardRequest senderCard = new CreateCardRequest(
+    }
+
+    @BeforeEach
+    public void beforeEach() {
+        cardsToDelete = new ArrayList<>();
+
+        CreateCardRequest fromCardCreateCardRequest = new CreateCardRequest(
                 faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
                 LocalDate.now().plusYears(3),
                 new BigDecimal(10000),
                 Status.ACTIVE,
                 adminId
         );
-        CreateCardRequest recipientCard = new CreateCardRequest(
+        CreateCardRequest toCardCreateCardRequest = new CreateCardRequest(
                 faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
                 LocalDate.now().plusYears(3),
                 new BigDecimal(5000),
@@ -69,23 +76,27 @@ public class TransferTest {
                 adminId
         );
 
-        fromCardId = createdCard(adminToken, senderCard);
-        toCardId = createdCard(adminToken, recipientCard);
+        fromCardId = createdCard(adminToken, fromCardCreateCardRequest);
+        toCardId = createdCard(adminToken, toCardCreateCardRequest);
+
+        cardsToDelete.add(fromCardId);
+        cardsToDelete.add(toCardId);
 
     }
 
     @AfterEach
     void tearDown() {
         if(adminToken != null) {
-            cardClient.deleteCard(adminToken, fromCardId)
-                    .then()
-                    .spec(Specs.spec(204));
-            cardClient.deleteCard(adminToken, toCardId)
-                    .then()
-                    .spec(Specs.spec(204));
-            userClient.deleteUser(adminToken, adminId)
-                    .then()
-                    .spec(Specs.spec(204));
+            for (Long id : cardsToDelete) {
+                cardClient.deleteCard(adminToken, id);
+            }
+        }
+    }
+
+    @AfterAll
+    static void deleteAdmin() {
+        if(adminId != 0 && adminToken != null) {
+            userClient.deleteUser(adminToken, adminId);
         }
     }
 
@@ -104,7 +115,7 @@ public class TransferTest {
     }
 
     @Test
-    public void successTransfer() {
+    public void shouldTransferMoneyBetweenCards() {
 
         BigDecimal amount = new BigDecimal(100);
 
@@ -138,7 +149,7 @@ public class TransferTest {
     }
 
     @Test
-    public void checkTransferWithoutAuth() {
+    public void shouldReturn403WhenTransferWithoutToken() {
         BigDecimal amount = new BigDecimal(100);
 
         cardClient.makeTransferWithoutAuth(new TransferRequest(fromCardId, toCardId, amount))
@@ -155,6 +166,26 @@ public class TransferTest {
                 .spec(Specs.spec(403))
                 .body("title", Matchers.equalTo("User not owner provided card"));
     }
+
+    @Test
+    public void shouldReturn404WhenTransferToNonExistingCard() {
+        long notExistsCardId = 1L;
+
+        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, notExistsCardId, new BigDecimal(100)))
+                .then()
+                .spec(Specs.spec(404))
+                .body("title", Matchers.equalTo("Resource not found"));
+    }
+
+//    @Test
+//    public void shouldRejectTransferWhenCardIsNotActive() {
+//
+//
+//        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, new BigDecimal(100)))
+//                .then()
+//                .spec(Specs.spec(404))
+//                .body("title", Matchers.equalTo("Resource not found"));
+//    }
 
 
 

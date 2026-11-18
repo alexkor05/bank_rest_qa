@@ -7,7 +7,6 @@ import api.client.UserClient;
 import api.dto.*;
 import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -29,7 +28,7 @@ public class CardTest {
 
     private final static UserClient userClient = new UserClient();
     private final static AuthClient authClient = new AuthClient();
-    private final static CardClient cardsClient = new CardClient();
+    private final static CardClient cardClient = new CardClient();
     private final static Faker faker = new Faker();
 
     private static String adminToken;
@@ -68,11 +67,13 @@ public class CardTest {
 
     @AfterEach
     void tearDown() {
-        for (Long id : cardsToDelete) {
-            cardsClient.deleteCard(adminToken, id);
-        }
-        for (Long id : usersToDelete) {
-            userClient.deleteUser(adminToken, id);
+        if(adminToken != null) {
+            for (Long id : cardsToDelete) {
+                cardClient.deleteCard(adminToken, id);
+            }
+            for (Long id : usersToDelete) {
+                userClient.deleteUser(adminToken, id);
+            }
         }
     }
 
@@ -93,7 +94,7 @@ public class CardTest {
                 adminId
         );
 
-        long cardId = cardsClient.createCard(adminToken, createCardRequest)
+        long cardId = cardClient.createCard(adminToken, createCardRequest)
                 .then()
                 .spec(Specs.spec(201))
                 .body("cardNumber", equalTo("**** **** **** 1212"))
@@ -123,7 +124,7 @@ public class CardTest {
     @MethodSource("invalidCardData")
     void shouldReturn400WhenCardDataIsInvalid(String description, CreateCardRequest createCardRequest, String expectedErrorMessage) {
 
-        cardsClient.createCard(adminToken, createCardRequest)
+        cardClient.createCard(adminToken, createCardRequest)
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", equalTo("Invalid payload request"))
