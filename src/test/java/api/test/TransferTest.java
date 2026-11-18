@@ -25,10 +25,10 @@ public class TransferTest {
     private AuthClient authClient = new AuthClient();
     private UserClient userClient = new UserClient();
     private Faker faker = new Faker();
-    private long userId;
+    private long adminId;
     private long fromCardId;
     private long toCardId;
-    private AuthResponse accessKey;
+    private String adminToken;
 
 
     @BeforeEach
@@ -44,46 +44,46 @@ public class TransferTest {
                 Role.ADMIN
         );
 
-        userId = userClient.createUser(createUserRequest)
+        adminId = userClient.createUser(createUserRequest)
                 .then()
                 .spec(Specs.spec(201))
                 .extract().jsonPath().getLong("id");
 
-        accessKey = authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
+        adminToken = authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
                 .then()
                 .spec(Specs.spec(200))
-                .extract().as(AuthResponse.class);
+                .extract().as(AuthResponse.class).getAccessToken();
 
         CreateCardRequest senderCard = new CreateCardRequest(
                 faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
                 LocalDate.now().plusYears(3),
                 new BigDecimal(10000),
                 Status.ACTIVE,
-                userId
+                adminId
         );
         CreateCardRequest recipientCard = new CreateCardRequest(
                 faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
                 LocalDate.now().plusYears(3),
                 new BigDecimal(5000),
                 Status.ACTIVE,
-                userId
+                adminId
         );
 
-        fromCardId = createdCard(accessKey.getAccessToken(), senderCard);
-        toCardId = createdCard(accessKey.getAccessToken(), recipientCard);
+        fromCardId = createdCard(adminToken, senderCard);
+        toCardId = createdCard(adminToken, recipientCard);
 
     }
 
     @AfterEach
     void tearDown() {
-        if(accessKey != null) {
-            cardClient.deleteCard(accessKey.getAccessToken(), fromCardId)
+        if(adminToken != null) {
+            cardClient.deleteCard(adminToken, fromCardId)
                     .then()
                     .spec(Specs.spec(204));
-            cardClient.deleteCard(accessKey.getAccessToken(), toCardId)
+            cardClient.deleteCard(adminToken, toCardId)
                     .then()
                     .spec(Specs.spec(204));
-            userClient.deleteUser(accessKey.getAccessToken(), userId)
+            userClient.deleteUser(adminToken, adminId)
                     .then()
                     .spec(Specs.spec(204));
         }
@@ -108,16 +108,16 @@ public class TransferTest {
 
         BigDecimal amount = new BigDecimal(100);
 
-        BigDecimal senderBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
-        BigDecimal recipientBalanceBeforeTransfer = getBalance(accessKey.getAccessToken(), toCardId);
+        BigDecimal senderBalanceBeforeTransfer = getBalance(adminToken, fromCardId);
+        BigDecimal recipientBalanceBeforeTransfer = getBalance(adminToken, toCardId);
 
-        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(204));
 
 
-        BigDecimal senderBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), fromCardId);
-        BigDecimal recipientBalanceAfterTransfer = getBalance(accessKey.getAccessToken(), toCardId);
+        BigDecimal senderBalanceAfterTransfer = getBalance(adminToken, fromCardId);
+        BigDecimal recipientBalanceAfterTransfer = getBalance(adminToken, toCardId);
 
         assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
         assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
@@ -130,7 +130,7 @@ public class TransferTest {
     public void shouldRejectTransferWhenInsufficientFunds() {
         BigDecimal amount = new BigDecimal(2000000);
 
-        cardClient.makeTransfer(accessKey.getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", Matchers.equalTo("Insufficient funds"));
@@ -145,6 +145,17 @@ public class TransferTest {
                 .then()
                 .spec(Specs.spec(403));
     }
+
+    @Test
+    public void shouldReturn403WhenGetAnotherUsersCard() {
+        long anotherCardId = 4L;
+
+        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, anotherCardId, new BigDecimal(100)))
+                .then()
+                .spec(Specs.spec(403))
+                .body("title", Matchers.equalTo("User not owner provided card"));
+    }
+
 
 
 
