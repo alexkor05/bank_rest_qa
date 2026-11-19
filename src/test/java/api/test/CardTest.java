@@ -129,8 +129,6 @@ public class CardTest {
                 .spec(Specs.spec(400))
                 .body("title", equalTo("Invalid payload request"))
                 .body("errors[0].message", equalTo(expectedErrorMessage));
-        ;
-
     }
 
     private static Stream<Arguments> invalidCardData() {

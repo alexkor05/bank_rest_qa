@@ -74,16 +74,6 @@ public class UserTest {
     }
 
 
-//    String admin() {
-//        if(adminToken == null ) {
-//            adminToken = authClient.auth(new LoginRequest(ADMIN_EMAIL, ADMIN_PASSWORD))
-//                    .then()
-//                    .spec(Specs.spec(200))
-//                    .extract().jsonPath().getString("accessToken");
-//        }
-//        return adminToken;
-//    }
-
     @Test
     void shouldCreateUserWhenDataIsValid() {
         CreateUserRequest createUserRequest = new CreateUserRequest(

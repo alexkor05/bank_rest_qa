@@ -10,12 +10,16 @@ import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -114,10 +118,14 @@ public class TransferTest {
                 .extract().jsonPath().getObject("balance", BigDecimal.class);
     }
 
+
+
+
     @Test
     public void shouldTransferMoneyBetweenCards() {
-
         BigDecimal amount = new BigDecimal(100);
+
+
 
         BigDecimal senderBalanceBeforeTransfer = getBalance(adminToken, fromCardId);
         BigDecimal recipientBalanceBeforeTransfer = getBalance(adminToken, toCardId);
@@ -132,9 +140,6 @@ public class TransferTest {
 
         assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
         assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
-
-
-
     }
 
     @Test
@@ -177,16 +182,64 @@ public class TransferTest {
                 .body("title", Matchers.equalTo("Resource not found"));
     }
 
-//    @Test
-//    public void shouldRejectTransferWhenCardIsNotActive() {
-//
-//
-//        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, new BigDecimal(100)))
-//                .then()
-//                .spec(Specs.spec(404))
-//                .body("title", Matchers.equalTo("Resource not found"));
-//    }
+    @ParameterizedTest(name = "Ошибка при: {0}")
+    @MethodSource("notActiveCardData")
+    public void shouldRejectTransferWhenCardIsNotActive(String description,
+                                                        Status fromCardStatus,
+                                                        Status toCardStatus,
+                                                        String expectedErrorMessage) {
 
+        CreateCardRequest fromCardCreateCardRequest = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.now().plusYears(3),
+                new BigDecimal(10000),
+                fromCardStatus,
+                adminId
+        );
+        CreateCardRequest toCardCreateCardRequest = new CreateCardRequest(
+                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
+                LocalDate.now().plusYears(3),
+                new BigDecimal(5000),
+                toCardStatus,
+                adminId
+        );
+
+        long senderCardId = createdCard(adminToken, fromCardCreateCardRequest);
+        long recipientCardId = createdCard(adminToken, toCardCreateCardRequest);
+        cardsToDelete.add(senderCardId);
+        cardsToDelete.add(recipientCardId);
+
+        cardClient.makeTransfer(adminToken, new TransferRequest(senderCardId, recipientCardId, new BigDecimal(100)))
+                .then()
+                .spec(Specs.spec(400))
+                .body("title", Matchers.equalTo("Card is not active"))
+                .body("detail", Matchers.equalTo(expectedErrorMessage));
+    }
+
+    private static Stream<Arguments> notActiveCardData() {
+        return Stream.of(
+                Arguments.of("Перевод с заблокированной карты",
+                        Status.BLOCKED,
+                        Status.ACTIVE,
+                        "The card is BLOCKED"
+                        ),
+                Arguments.of("Перевод на заблокированную карту",
+                        Status.ACTIVE,
+                        Status.BLOCKED,
+                        "The card is BLOCKED"
+                ),
+                Arguments.of("Перевод с заблокированной карты",
+                        Status.EXPIRED,
+                        Status.ACTIVE,
+                        "The card is EXPIRED"
+                ),
+                Arguments.of("Перевод на заблокированную карту",
+                        Status.ACTIVE,
+                        Status.EXPIRED,
+                        "The card is EXPIRED"
+                )
+        );
+    }
 
 
 
