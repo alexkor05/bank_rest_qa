@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TransferTest {
+public class TransferTest extends BaseApiTest{
     private final static String ADMIN_EMAIL = "test.admin@test.com";
     private final static String ADMIN_PASSWORD = "123";
     private static CardClient cardClient = new CardClient();
@@ -39,7 +39,6 @@ public class TransferTest {
 
     @BeforeAll
     static void init() {
-        RestAssured.baseURI = "http://localhost:8080";
         CreateUserRequest createUserRequest = new CreateUserRequest(
                 faker.name().firstName(),
                 faker.name().lastName(),

@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-public class CardTest {
+public class CardTest extends BaseApiTest {
 
     private final static String ADMIN_EMAIL = "test.admin@test.com";
     private final static String ADMIN_PASSWORD = "123";
@@ -40,7 +40,6 @@ public class CardTest {
 
     @BeforeAll
     static void beforeAll() {
-        RestAssured.baseURI = "http://localhost:8080";
         CreateUserRequest createUserRequest = new CreateUserRequest(
                 faker.name().firstName(),
                 faker.name().lastName(),

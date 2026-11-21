@@ -3,6 +3,7 @@ package api.test;
 import api.client.AuthClient;
 import api.client.Specs;
 import api.client.UserClient;
+import api.data.factory.UserFactory;
 import api.dto.AuthResponse;
 import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
@@ -20,39 +21,11 @@ import java.util.List;
 import static org.hamcrest.Matchers.*;
 
 
-public class UserTest {
-    private final static String ADMIN_EMAIL = "test.admin@test.com";
-    private final static String ADMIN_PASSWORD = "123";
-
-    private final static UserClient userClient = new UserClient();
-    private final static AuthClient authClient = new AuthClient();
-    private final static Faker faker = new Faker();
-
-    private static String adminToken;
-    private static long adminId;
+public class UserTest extends BaseApiTest{
+    private final UserClient userClient = new UserClient();
+    private final AuthClient authClient = new AuthClient();
 
     private List<Long> usersToDelete;
-
-    @BeforeAll
-    static void beforeAll() {
-        RestAssured.baseURI = "http://localhost:8080";
-        CreateUserRequest createUserRequest = new CreateUserRequest(
-                faker.name().firstName(),
-                faker.name().lastName(),
-                LocalDate.now().minusYears(50),
-                ADMIN_EMAIL,
-                ADMIN_PASSWORD,
-                Role.ADMIN
-        );
-        adminId = userClient.createUser(createUserRequest)
-                .then()
-                .spec(Specs.spec(201))
-                .extract().jsonPath().getLong("id");
-        adminToken = authClient.auth(new LoginRequest(ADMIN_EMAIL, ADMIN_PASSWORD))
-                .then()
-                .spec(Specs.spec(200))
-                .extract().jsonPath().getString("accessToken");
-    }
 
     @BeforeEach
     void beforeEach() {
@@ -62,28 +35,15 @@ public class UserTest {
     @AfterEach
     void tearDown() {
         for (Long id : usersToDelete) {
-            userClient.deleteUser(adminToken, id);
-        }
-    }
-
-    @AfterAll
-    static void deleteAdmin() {
-        if(adminId != 0 && adminToken != null) {
-            userClient.deleteUser(adminToken, adminId);
+            userClient.deleteUser(adminExtension.getAccessToken(), id);
         }
     }
 
 
     @Test
     void shouldCreateUserWhenDataIsValid() {
-        CreateUserRequest createUserRequest = new CreateUserRequest(
-                faker.name().firstName(),
-                faker.name().lastName(),
-                LocalDate.now().minusYears(27),
-                faker.internet().emailAddress(),
-                "123",
-                Role.USER
-        );
+
+        CreateUserRequest createUserRequest = UserFactory.validUser();
 
         long userId = userClient.createUser(createUserRequest)
                 .then()
@@ -97,39 +57,12 @@ public class UserTest {
 
     }
 
-//    @Test
-//    public void shouldReturnExistsUser (){
-//        LoginRequest loginRequest = new LoginRequest("js1@gmail.com", "123");
-//        long userId = 1L;
-//
-//        AuthResponse authResponse = authClient.auth(loginRequest)
-//                .then()
-//                .statusCode(200)
-//                .log().all()
-//                .extract().as(AuthResponse.class);
-//
-//        userClient.getUserById(authResponse.getAccessToken(), userId)
-//                .then()
-//                .log().all()
-//                .spec(Specs.spec(200))
-//                .body("firstname", equalTo("Jonh"))
-//                .body("lastname", equalTo("Smith"));
-//
-//    }
 
     @Test
     void shouldReturnErrorWhenEmailAlreadyExists() {
 
-        String email = faker.internet().emailAddress();
-
-        CreateUserRequest createUserRequest = new CreateUserRequest(
-                faker.name().firstName(),
-                faker.name().lastName(),
-                LocalDate.now().minusYears(24),
-                email,
-                "123",
-                Role.USER
-        );
+        CreateUserRequest createUserRequest = UserFactory.validUser();
+        String email = createUserRequest.getEmail();
 
         long userId = userClient.createUser(createUserRequest)
                 .then()
@@ -142,25 +75,14 @@ public class UserTest {
                 .body("title", equalTo("Email already exists"))
                 .body("email", equalTo(email));
 
-        AuthResponse authResponse = authClient.auth(new LoginRequest(email, "123"))
-                .then()
-                .spec(Specs.spec(200))
-                .extract().as(AuthResponse.class);
-
         usersToDelete.add(userId);
 
     }
 
     @Test
     void shouldNotLoginAfterUserDeleted() {
-        CreateUserRequest createUserRequest = new CreateUserRequest(
-                faker.name().firstName(),
-                faker.name().lastName(),
-                LocalDate.now().minusYears(27),
-                faker.internet().emailAddress(),
-                "123",
-                Role.USER
-        );
+
+        CreateUserRequest createUserRequest = UserFactory.validUser();
 
         long userId = userClient.createUser(createUserRequest)
                 .then()
@@ -175,7 +97,7 @@ public class UserTest {
                 .spec(Specs.spec(200));
 
 
-        userClient.deleteUser(adminToken, userId)
+        userClient.deleteUser(adminExtension.getAccessToken(), userId)
                 .then()
                 .spec(Specs.spec(204));
 
