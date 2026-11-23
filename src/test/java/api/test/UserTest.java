@@ -8,10 +8,12 @@ import api.dto.AuthResponse;
 import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
 import api.dto.Role;
+import api.extension.CleanExtension;
 import com.github.javafaker.Faker;
 import io.restassured.RestAssured;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -22,22 +24,9 @@ import static org.hamcrest.Matchers.*;
 
 
 public class UserTest extends BaseApiTest{
+
     private final UserClient userClient = new UserClient();
     private final AuthClient authClient = new AuthClient();
-
-    private List<Long> usersToDelete;
-
-    @BeforeEach
-    void beforeEach() {
-        usersToDelete = new ArrayList<>();
-    }
-
-    @AfterEach
-    void tearDown() {
-        for (Long id : usersToDelete) {
-            userClient.deleteUser(adminExtension.getAccessToken(), id);
-        }
-    }
 
 
     @Test
@@ -53,10 +42,8 @@ public class UserTest extends BaseApiTest{
                 .body("email", equalTo(createUserRequest.getEmail()))
                 .extract().jsonPath().getLong("id");
 
-        usersToDelete.add(userId);
-
+        cleanExtension.addUserToDelete(userId);
     }
-
 
     @Test
     void shouldReturnErrorWhenEmailAlreadyExists() {
@@ -75,8 +62,7 @@ public class UserTest extends BaseApiTest{
                 .body("title", equalTo("Email already exists"))
                 .body("email", equalTo(email));
 
-        usersToDelete.add(userId);
-
+        cleanExtension.addUserToDelete(userId);
     }
 
     @Test
@@ -97,7 +83,7 @@ public class UserTest extends BaseApiTest{
                 .spec(Specs.spec(200));
 
 
-        userClient.deleteUser(adminExtension.getAccessToken(), userId)
+        userClient.deleteUser(getAccessToken(), userId)
                 .then()
                 .spec(Specs.spec(204));
 
@@ -105,5 +91,6 @@ public class UserTest extends BaseApiTest{
                 .then()
                 .spec(Specs.spec(403));
     }
+
 
 }
