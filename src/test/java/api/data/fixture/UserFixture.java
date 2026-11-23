@@ -13,4 +13,6 @@ public class UserFixture {
                 .extract()
                 .jsonPath().getLong("id");
     }
+
+
 }

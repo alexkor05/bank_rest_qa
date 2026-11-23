@@ -3,9 +3,9 @@ package api.dto;
 import java.math.BigDecimal;
 
 public class TransferRequest {
-    Long fromCardId;
-    Long toCardId;
-    BigDecimal amount;
+    private Long fromCardId;
+    private Long toCardId;
+    private BigDecimal amount;
 
     public TransferRequest(Long fromCardId, Long toCardId, BigDecimal amount) {
         this.fromCardId = fromCardId;

@@ -12,17 +12,18 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 //@ExtendWith(LogingExtension.class)
 public class MyTest extends BaseApiTest {
-
-    @RegisterExtension
-    CleanExtension cleanExtension = new CleanExtension();
+//
+//    @RegisterExtension
+//    CleanExtension cleanExtension = new CleanExtension();
 
     @Test
-    @DisplayName("Test number 1")
+
     public void test1(){
 //        System.out.println("admin id: " + adminExtension.getAdminId());
 //        System.out.println("token: " + adminExtension.getAccessToken());
 
-        System.out.println("Запуск теста");
+        String s = "1234123412341212";
+        System.out.println("**** **** **** " + s.substring(12));
 
 //        System.out.println("Prop: " + Config.get("admin.testEmail"));
 //        System.out.println("Prop: " + Config.get("admin.testPassword"));

@@ -3,13 +3,12 @@ package api.dto;
 import java.time.LocalDate;
 
 public class CreateUserRequest {
-
-    String firstname;
-    String lastname;
-    LocalDate birthDate;
-    String email;
-    String password;
-    Role role;
+    private String firstname;
+    private String lastname;
+    private LocalDate birthDate;
+    private String email;
+    private String password;
+    private Role role;
 
     public CreateUserRequest(String firstname, String lastname, LocalDate birthDate, String email, String password, Role role) {
         this.firstname = firstname;

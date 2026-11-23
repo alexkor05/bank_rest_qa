@@ -21,6 +21,7 @@ public class AdminExtension implements BeforeAllCallback {
     public void beforeAll(ExtensionContext context) throws Exception {
         ExtensionContext.Store rootStore = context.getRoot().getStore(ExtensionContext.Namespace.create(AdminExtension.class));
         tokenProvider = rootStore.computeIfAbsent("tokenProvider", k -> new TokenProvider(), TokenProvider.class);
+        tokenProvider.getAccessToken();
     }
 
 

@@ -4,11 +4,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class CreateCardRequest {
-    String cardNumber;
-    LocalDate expiryDate;
-    BigDecimal balance;
-    Status status;
-    Long userId;
+    private String cardNumber;
+    private LocalDate expiryDate;
+    private BigDecimal balance;
+    private Status status;
+    private Long userId;
 
     public CreateCardRequest(String cardNumber, LocalDate expiryDate, BigDecimal balance, Status status, Long userId) {
         this.cardNumber = cardNumber;
