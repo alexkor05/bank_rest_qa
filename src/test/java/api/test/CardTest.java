@@ -26,9 +26,7 @@ import static org.hamcrest.Matchers.*;
 
 public class CardTest extends BaseApiTest {
 
-
     private final static CardClient cardClient = new CardClient();
-
 
     @Test
     void shouldCreateCardWhenDataIsValid() {
@@ -67,7 +65,6 @@ public class CardTest extends BaseApiTest {
                 ),
                 Arguments.of(
                         "Дата истечения срока карты в прошлом",
-
                         CardFactory.card().expiryDate(LocalDate.now().minusYears(2)).build(),
                         "должно содержать дату, которая еще не наступила"
                 ),

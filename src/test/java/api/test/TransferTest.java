@@ -4,6 +4,10 @@ import api.client.AuthClient;
 import api.client.CardClient;
 import api.client.Specs;
 import api.client.UserClient;
+import api.data.factory.CardFactory;
+import api.data.factory.UserFactory;
+import api.data.fixture.CardFixture;
+import api.data.fixture.UserFixture;
 import api.dto.*;
 import com.github.javafaker.CreditCardType;
 import com.github.javafaker.Faker;
@@ -25,89 +29,34 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TransferTest extends BaseApiTest{
-    private final static String ADMIN_EMAIL = "test.admin@test.com";
-    private final static String ADMIN_PASSWORD = "123";
+    private static CardFixture cardFixture;
+    private UserFixture userFixture= new UserFixture();
+
     private static CardClient cardClient = new CardClient();
-    private static AuthClient authClient = new AuthClient();
-    private static UserClient userClient = new UserClient();
-    private static Faker faker = new Faker();
-    private static long adminId;
+
     private long fromCardId;
     private long toCardId;
-    private static String adminToken;
-    private List<Long> cardsToDelete;
+    private long anotherUserCardId;
+
+
 
     @BeforeAll
     static void init() {
-        CreateUserRequest createUserRequest = new CreateUserRequest(
-                faker.name().firstName(),
-                faker.name().lastName(),
-                LocalDate.ofInstant(faker.date().birthday().toInstant(), ZoneId.systemDefault()),
-                ADMIN_EMAIL,
-                ADMIN_PASSWORD,
-                Role.ADMIN
-        );
-
-        adminId = userClient.createUser(createUserRequest)
-                .then()
-                .spec(Specs.spec(201))
-                .extract().jsonPath().getLong("id");
-
-        adminToken = authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
-                .then()
-                .spec(Specs.spec(200))
-                .extract().as(AuthResponse.class).getAccessToken();
-
+        cardFixture = new CardFixture(getAccessToken());
     }
 
     @BeforeEach
     public void beforeEach() {
-        cardsToDelete = new ArrayList<>();
+        fromCardId = cardFixture.createCard(CardFactory.validAdminCard());
+        toCardId = cardFixture.createCard(CardFactory.validAdminCard());
 
-        CreateCardRequest fromCardCreateCardRequest = new CreateCardRequest(
-                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
-                LocalDate.now().plusYears(3),
-                new BigDecimal(10000),
-                Status.ACTIVE,
-                adminId
-        );
-        CreateCardRequest toCardCreateCardRequest = new CreateCardRequest(
-                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
-                LocalDate.now().plusYears(3),
-                new BigDecimal(5000),
-                Status.ACTIVE,
-                adminId
-        );
+        long anotherUser = userFixture.createUser(UserFactory.validUser());
+        anotherUserCardId = cardFixture.createCard(CardFactory.card().userId(anotherUser).build());
 
-        fromCardId = createdCard(adminToken, fromCardCreateCardRequest);
-        toCardId = createdCard(adminToken, toCardCreateCardRequest);
-
-        cardsToDelete.add(fromCardId);
-        cardsToDelete.add(toCardId);
-
-    }
-
-    @AfterEach
-    void tearDown() {
-        if(adminToken != null) {
-            for (Long id : cardsToDelete) {
-                cardClient.deleteCard(adminToken, id);
-            }
-        }
-    }
-
-    @AfterAll
-    static void deleteAdmin() {
-        if(adminId != 0 && adminToken != null) {
-            userClient.deleteUser(adminToken, adminId);
-        }
-    }
-
-    private long createdCard(String token, CreateCardRequest createCardRequest) {
-        return cardClient.createCard(token, createCardRequest)
-                .then()
-                .spec(Specs.spec(201))
-                .extract().jsonPath().getLong("id");
+        cleanExtension.addCardToDelete(fromCardId);
+        cleanExtension.addCardToDelete(anotherUserCardId);
+        cleanExtension.addCardToDelete(toCardId);
+        cleanExtension.addUserToDelete(anotherUser);
     }
 
     private BigDecimal getBalance(String token, long id) {
@@ -118,24 +67,18 @@ public class TransferTest extends BaseApiTest{
     }
 
 
-
-
     @Test
     public void shouldTransferMoneyBetweenCards() {
         BigDecimal amount = new BigDecimal(100);
+        BigDecimal senderBalanceBeforeTransfer = getBalance(getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceBeforeTransfer = getBalance(getAccessToken(), toCardId);
 
-
-
-        BigDecimal senderBalanceBeforeTransfer = getBalance(adminToken, fromCardId);
-        BigDecimal recipientBalanceBeforeTransfer = getBalance(adminToken, toCardId);
-
-        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(204));
 
-
-        BigDecimal senderBalanceAfterTransfer = getBalance(adminToken, fromCardId);
-        BigDecimal recipientBalanceAfterTransfer = getBalance(adminToken, toCardId);
+        BigDecimal senderBalanceAfterTransfer = getBalance(getAccessToken(), fromCardId);
+        BigDecimal recipientBalanceAfterTransfer = getBalance(getAccessToken(), toCardId);
 
         assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
         assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
@@ -145,11 +88,10 @@ public class TransferTest extends BaseApiTest{
     public void shouldRejectTransferWhenInsufficientFunds() {
         BigDecimal amount = new BigDecimal(2000000);
 
-        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", Matchers.equalTo("Insufficient funds"));
-
     }
 
     @Test
@@ -162,10 +104,8 @@ public class TransferTest extends BaseApiTest{
     }
 
     @Test
-    public void shouldReturn403WhenGetAnotherUsersCard() {
-        long anotherCardId = 4L;
-
-        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, anotherCardId, new BigDecimal(100)))
+    public void shouldReturn403WhenTransferToAnotherUsersCard() {
+        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, anotherUserCardId, new BigDecimal(100)))
                 .then()
                 .spec(Specs.spec(403))
                 .body("title", Matchers.equalTo("User not owner provided card"));
@@ -175,7 +115,7 @@ public class TransferTest extends BaseApiTest{
     public void shouldReturn404WhenTransferToNonExistingCard() {
         long notExistsCardId = 1L;
 
-        cardClient.makeTransfer(adminToken, new TransferRequest(fromCardId, notExistsCardId, new BigDecimal(100)))
+        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, notExistsCardId, new BigDecimal(100)))
                 .then()
                 .spec(Specs.spec(404))
                 .body("title", Matchers.equalTo("Resource not found"));
@@ -188,27 +128,12 @@ public class TransferTest extends BaseApiTest{
                                                         Status toCardStatus,
                                                         String expectedErrorMessage) {
 
-        CreateCardRequest fromCardCreateCardRequest = new CreateCardRequest(
-                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
-                LocalDate.now().plusYears(3),
-                new BigDecimal(10000),
-                fromCardStatus,
-                adminId
-        );
-        CreateCardRequest toCardCreateCardRequest = new CreateCardRequest(
-                faker.finance().creditCard(CreditCardType.JCB).replaceAll("-", ""),
-                LocalDate.now().plusYears(3),
-                new BigDecimal(5000),
-                toCardStatus,
-                adminId
-        );
+        long senderCardId = cardFixture.createCard(CardFactory.card().status(fromCardStatus).build());
+        long recipientCardId = cardFixture.createCard(CardFactory.card().status(toCardStatus).build());
+        cleanExtension.addCardToDelete(senderCardId);
+        cleanExtension.addCardToDelete(recipientCardId);
 
-        long senderCardId = createdCard(adminToken, fromCardCreateCardRequest);
-        long recipientCardId = createdCard(adminToken, toCardCreateCardRequest);
-        cardsToDelete.add(senderCardId);
-        cardsToDelete.add(recipientCardId);
-
-        cardClient.makeTransfer(adminToken, new TransferRequest(senderCardId, recipientCardId, new BigDecimal(100)))
+        cardClient.makeTransfer(getAccessToken(), new TransferRequest(senderCardId, recipientCardId, new BigDecimal(100)))
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", Matchers.equalTo("Card is not active"))
