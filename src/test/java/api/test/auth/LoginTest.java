@@ -46,7 +46,7 @@ public class LoginTest extends BaseApiTest {
     }
 
     @Test
-    void shouldReturn401WhenEmailNotRegistered() {
+    void shouldReturn403WhenEmailNotRegistered() {
         authClient.auth(new LoginRequest("test_email" + UUID.randomUUID().toString() + "@test.com", "pass"))
                 .then()
                 .spec(Specs.spec(403));

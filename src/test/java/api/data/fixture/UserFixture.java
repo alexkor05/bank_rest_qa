@@ -10,6 +10,7 @@ public class UserFixture {
     public long createUser(CreateUserRequest createUserRequest) {
         return userClient.createUser(createUserRequest)
                 .then()
+                .statusCode(201)
                 .extract()
                 .jsonPath().getLong("id");
     }

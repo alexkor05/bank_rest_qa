@@ -1,6 +1,5 @@
 package api.data.factory;
 
-import api.config.Config;
 import api.dto.CreateUserRequest;
 import api.dto.Role;
 import com.github.javafaker.Faker;
@@ -8,7 +7,7 @@ import com.github.javafaker.Faker;
 import java.time.LocalDate;
 
 public class UserFactory {
-    private static Faker faker = new Faker();
+    private static final Faker faker = new Faker();
 
     public static CreateUserRequest validUser(){
         return user().build();
@@ -21,7 +20,7 @@ public class UserFactory {
     public static class  UserBuilder {
         private String firstname = faker.name().firstName();
         private String lastname = faker.name().lastName();
-        private LocalDate birtdate = LocalDate.now().minusYears(27);
+        private LocalDate birthDate = LocalDate.now().minusYears(27);
         private String email = faker.internet().emailAddress();
         private String password = "123";
         private Role role = Role.USER;
@@ -35,8 +34,8 @@ public class UserFactory {
             return this;
         }
 
-        public UserBuilder birthdate(LocalDate date) {
-            this.birtdate = date;
+        public UserBuilder birthDate(LocalDate date) {
+            this.birthDate = date;
             return this;
         }
 
@@ -60,7 +59,7 @@ public class UserFactory {
             return new CreateUserRequest(
                     firstname,
                     lastname,
-                    birtdate,
+                    birthDate,
                     email,
                     password,
                     role

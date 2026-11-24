@@ -1,27 +1,20 @@
 package api.test;
 
-import api.client.AuthClient;
+
 import api.client.CardClient;
 import api.client.Specs;
-import api.client.UserClient;
 import api.data.factory.CardFactory;
 import api.dto.*;
-import com.github.javafaker.Faker;
-import io.restassured.RestAssured;
-import org.hamcrest.Matchers;
+import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.stream.Stream;
 
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class CardTest extends BaseApiTest {
@@ -33,15 +26,16 @@ public class CardTest extends BaseApiTest {
 
         CreateCardRequest createCardRequest = CardFactory.validAdminCard();
 
-        long cardId = cardClient.createCard(getAccessToken(), createCardRequest)
+        ValidatableResponse response = cardClient.createCard(getAccessToken(), createCardRequest)
                 .then()
-                .spec(Specs.spec(201))
-                .body("cardNumber", equalTo("**** **** **** " + createCardRequest.getCardNumber().substring(12)))
-                .body("balance", equalTo(createCardRequest.getBalance()))
-                .body("userId", equalTo(BigInteger.valueOf(createCardRequest.getUserId())))
-                .extract().jsonPath().getLong("id");
+                .spec(Specs.spec(201));
 
+        long cardId = response.extract().jsonPath().getLong("id");
         cleanExtension.addCardToDelete(cardId);
+
+        response.body("cardNumber", equalTo("**** **** **** " + createCardRequest.getCardNumber().substring(12)))
+                .body("balance", equalTo(createCardRequest.getBalance()))
+                .body("userId", equalTo(BigInteger.valueOf(createCardRequest.getUserId())));
     }
 
 

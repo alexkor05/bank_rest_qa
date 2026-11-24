@@ -20,10 +20,9 @@ public abstract class BaseApiTest {
 
     @BeforeAll
     static void configure() {
-        RestAssured.baseURI = "http://localhost:8080";
+        RestAssured.baseURI = Config.get("baseUri");
         RestAssured.config = RestAssured.config()
                 .jsonConfig(JsonConfig.jsonConfig()
-                        .numberReturnType(JsonPathConfig.NumberReturnType.BIG_DECIMAL)
                         .numberReturnType(JsonPathConfig.NumberReturnType.BIG_INTEGER));
     }
 

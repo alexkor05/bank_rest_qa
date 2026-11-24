@@ -28,11 +28,4 @@ public class AuthResponse {
         this.refreshToken = refreshToken;
     }
 
-    @Override
-    public String toString() {
-        return "AuthResponse{" +
-                "accessToken='" + accessToken + '\'' +
-                ", refreshToken='" + refreshToken + '\'' +
-                '}';
-    }
 }

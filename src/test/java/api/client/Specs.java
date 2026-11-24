@@ -8,6 +8,9 @@ import io.restassured.specification.ResponseSpecification;
 public class Specs {
 
     public static ResponseSpecification spec(int statusCode) {
-        return new ResponseSpecBuilder().log(LogDetail.ALL).expectStatusCode(statusCode).build();
+        return new ResponseSpecBuilder()
+//                .log(LogDetail.ALL)
+                .expectStatusCode(statusCode)
+                .build();
     }
 }

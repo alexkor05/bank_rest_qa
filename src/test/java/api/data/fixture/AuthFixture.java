@@ -1,7 +1,6 @@
 package api.data.fixture;
 
 import api.client.AuthClient;
-import api.client.Specs;
 import api.dto.AuthResponse;
 import api.dto.LoginRequest;
 

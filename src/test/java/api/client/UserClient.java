@@ -11,7 +11,6 @@ public class UserClient {
     public Response createUser(CreateUserRequest createUserRequest) {
         return given()
                 .contentType(ContentType.JSON)
-                .log().all()
                 .body(createUserRequest)
                 .when()
                 .post("/api/users");

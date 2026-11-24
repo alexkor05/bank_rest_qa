@@ -4,24 +4,16 @@ import api.client.AuthClient;
 import api.client.Specs;
 import api.client.UserClient;
 import api.data.factory.UserFactory;
-import api.dto.AuthResponse;
 import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
-import api.dto.Role;
-import api.extension.CleanExtension;
-import com.github.javafaker.Faker;
-import io.restassured.RestAssured;
 
+import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.stream.Stream;
 
 import static org.hamcrest.Matchers.*;
@@ -38,15 +30,17 @@ public class UserTest extends BaseApiTest{
 
         CreateUserRequest createUserRequest = UserFactory.validUser();
 
-        long userId = userClient.createUser(createUserRequest)
+        ValidatableResponse response = userClient.createUser(createUserRequest)
                 .then()
-                .spec(Specs.spec(201))
-                .body("firstname", equalTo(createUserRequest.getFirstname()))
-                .body("lastname", equalTo(createUserRequest.getLastname()))
-                .body("email", equalTo(createUserRequest.getEmail()))
-                .extract().jsonPath().getLong("id");
-
+                .spec(Specs.spec(201));
+        long userId = response.extract().jsonPath().getLong("id");
         cleanExtension.addUserToDelete(userId);
+
+        response.body("firstname", equalTo(createUserRequest.getFirstname()))
+                .body("lastname", equalTo(createUserRequest.getLastname()))
+                .body("email", equalTo(createUserRequest.getEmail()));
+
+
     }
 
     @Test
@@ -59,6 +53,7 @@ public class UserTest extends BaseApiTest{
                 .then()
                 .spec(Specs.spec(201))
                 .extract().jsonPath().getLong("id");
+        cleanExtension.addUserToDelete(userId);
 
         userClient.createUser(createUserRequest)
                 .then()
@@ -66,7 +61,7 @@ public class UserTest extends BaseApiTest{
                 .body("title", equalTo("Email already exists"))
                 .body("email", equalTo(email));
 
-        cleanExtension.addUserToDelete(userId);
+
     }
 
     @Test
@@ -77,10 +72,9 @@ public class UserTest extends BaseApiTest{
         long userId = userClient.createUser(createUserRequest)
                 .then()
                 .spec(Specs.spec(201))
-                .body("firstname", equalTo(createUserRequest.getFirstname()))
-                .body("lastname", equalTo(createUserRequest.getLastname()))
-                .body("email", equalTo(createUserRequest.getEmail()))
                 .extract().jsonPath().getLong("id");
+
+        cleanExtension.addUserToDelete(userId);
 
         authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
                 .then()
@@ -132,12 +126,12 @@ public class UserTest extends BaseApiTest{
                 ),
                 Arguments.of(
                         "Birthdate in future",
-                        UserFactory.user().birthdate(LocalDate.now().plusDays(2)).build(),
+                        UserFactory.user().birthDate(LocalDate.now().plusDays(2)).build(),
                         "должно содержать прошедшую дату"
                 ),
                 Arguments.of(
                         "Birthdate missing",
-                        UserFactory.user().birthdate(null).build(),
+                        UserFactory.user().birthDate(null).build(),
                         "не должно равняться null"
                 ),
                 Arguments.of(
