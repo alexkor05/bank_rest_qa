@@ -8,6 +8,8 @@ import api.data.factory.UserFactory;
 import api.data.fixture.CardFixture;
 import api.data.fixture.UserFixture;
 import api.dto.*;
+import io.qameta.allure.*;
+import org.assertj.core.api.Assertions;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -16,9 +18,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.math.BigDecimal;
 import java.util.stream.Stream;
 
-
-import static org.junit.jupiter.api.Assertions.*;
-
+@Epic("Bank REST API")
+@Feature("Денежные переводы")
 public class TransferTest extends BaseApiTest{
     private static CardFixture cardFixture;
     private UserFixture userFixture= new UserFixture();
@@ -61,7 +62,11 @@ public class TransferTest extends BaseApiTest{
     }
 
 
+    @Story("Перевод между своими картами")
+    @Severity(SeverityLevel.CRITICAL)
     @Test
+    @DisplayName("Успешный перевод между своими картами")
+    @Description("Баланс отправителя уменьшается на сумму перевода, баланс получателя увеличивается на неё же")
     public void shouldTransferMoneyBetweenCards() {
         BigDecimal amount = BigDecimal.valueOf(100);
         BigDecimal senderBalanceBeforeTransfer = getBalance(getAccessToken(), fromCardId);
@@ -74,10 +79,15 @@ public class TransferTest extends BaseApiTest{
         BigDecimal senderBalanceAfterTransfer = getBalance(getAccessToken(), fromCardId);
         BigDecimal recipientBalanceAfterTransfer = getBalance(getAccessToken(), toCardId);
 
-        assertEquals(0, senderBalanceBeforeTransfer.subtract(amount).compareTo(senderBalanceAfterTransfer));
-        assertEquals(0, recipientBalanceBeforeTransfer.add(amount).compareTo(recipientBalanceAfterTransfer));
+        Assertions.assertThat(senderBalanceBeforeTransfer.subtract(amount)).isEqualByComparingTo(senderBalanceAfterTransfer);
+        Assertions.assertThat(recipientBalanceBeforeTransfer.add(amount)).isEqualByComparingTo(recipientBalanceAfterTransfer);
+
     }
 
+    @Story("Перевод между своими картами")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Перевод при недостатке средств")
+    @Description("Перевод на сумму больше баланса отклоняется с ошибкой Insufficient funds")
     @Test
     public void shouldRejectTransferWhenInsufficientFunds() {
         BigDecimal amount = BigDecimal.valueOf(2000000);
@@ -88,6 +98,9 @@ public class TransferTest extends BaseApiTest{
                 .body("title", Matchers.equalTo("Insufficient funds"));
     }
 
+    @Story("Перевод между своими картами")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Перевод без токена авторизации")
     @Test
     public void shouldReturn403WhenTransferWithoutToken() {
 
@@ -96,7 +109,12 @@ public class TransferTest extends BaseApiTest{
                 .spec(Specs.spec(403));
     }
 
+
+    @Story("Права доступа к картам")
+    @Severity(SeverityLevel.BLOCKER)
     @Test
+    @DisplayName("Перевод на карту другого пользователя")
+    @Description("Нельзя перевести деньги на карту, владельцем которой не являешься")
     public void shouldReturn403WhenTransferToAnotherUsersCard() {
         cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, anotherUserCardId, BigDecimal.valueOf(100)))
                 .then()
@@ -104,7 +122,10 @@ public class TransferTest extends BaseApiTest{
                 .body("title", Matchers.equalTo("User not owner provided card"));
     }
 
+    @Story("Права доступа к картам")
+    @Severity(SeverityLevel.MINOR)
     @Test
+    @DisplayName("Перевод на несуществующую карту")
     public void shouldReturn404WhenTransferToNonExistingCard() {
         long deletedCardId = cardFixture.createCard(CardFactory.validAdminCard());
         cleanExtension.addCardToDelete(deletedCardId);
@@ -113,16 +134,16 @@ public class TransferTest extends BaseApiTest{
                 .then()
                 .statusCode(204);
 
-
-
         cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, deletedCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(404))
                 .body("title", Matchers.equalTo("Resource not found"));
     }
 
+    @Story("Переводы по неактивным картам")
     @ParameterizedTest(name = "Ошибка при: {0}")
     @MethodSource("notActiveCardData")
+    @DisplayName("Перевод по заблокированной или просроченной карте")
     public void shouldRejectTransferWhenCardIsNotActive(String description,
                                                         Status fromCardStatus,
                                                         Status toCardStatus,

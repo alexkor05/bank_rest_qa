@@ -13,14 +13,13 @@ public class AdminExtension implements BeforeAllCallback {
 
     private TokenProvider tokenProvider;
 
-
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
         ExtensionContext.Store rootStore = context.getRoot()
                 .getStore(NAMESPACE);
 
-        tokenProvider = rootStore.computeIfAbsent(TOKEN_PROVIDER_KEY, k -> new TokenProvider(), TokenProvider.class);
-        tokenProvider.getAccessToken();
+        tokenProvider = rootStore.getOrComputeIfAbsent(TOKEN_PROVIDER_KEY, k -> new TokenProvider(), TokenProvider.class);
+//        tokenProvider.getAccessToken();
     }
 
 

@@ -8,16 +8,23 @@ import api.dto.AuthResponse;
 import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
 import api.test.BaseApiTest;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
 
+@Epic("Bank REST API")
+@Feature("Аутентификация")
 public class LoginTest extends BaseApiTest {
     private UserFixture userFixture = new UserFixture();
     private AuthClient authClient = new AuthClient();
 
 
+    @Story("Вход пользователя с корректными данными")
     @Test
     void shouldReturn200AndTokensWhenCredentialsValid(){
         CreateUserRequest createUserRequest = UserFactory.validUser();
@@ -33,7 +40,9 @@ public class LoginTest extends BaseApiTest {
         Assertions.assertThat(authResponse.getRefreshToken()).isNotNull();
     }
 
+    @Story("Вход пользователя с неверным паролем")
     @Test
+    @DisplayName("401 если пароль не верный")
     void shouldReturn401WhenPasswordIsWrong() {
 
         CreateUserRequest createUserRequest = UserFactory.validUser();
@@ -45,7 +54,9 @@ public class LoginTest extends BaseApiTest {
                 .spec(Specs.spec(401));
     }
 
+    @Story("Вход не зарегистрированного пользователя")
     @Test
+    @DisplayName("403 если емейл не зарегистрирован")
     void shouldReturn403WhenEmailNotRegistered() {
         authClient.auth(new LoginRequest("test_email" + UUID.randomUUID().toString() + "@test.com", "pass"))
                 .then()

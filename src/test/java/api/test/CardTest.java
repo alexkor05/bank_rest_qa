@@ -5,40 +5,50 @@ import api.client.CardClient;
 import api.client.Specs;
 import api.data.factory.CardFactory;
 import api.dto.*;
-import io.restassured.response.ValidatableResponse;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.math.BigInteger;
 import java.time.LocalDate;
 import java.util.stream.Stream;
 
 import static org.hamcrest.Matchers.*;
 
+@Epic("Bank REST API")
+@Feature("Управление картами")
 public class CardTest extends BaseApiTest {
 
     private final static CardClient cardClient = new CardClient();
 
     @Test
+    @Story("Создание карты")
+    @DisplayName("Успешное создание карты")
     void shouldCreateCardWhenDataIsValid() {
 
         CreateCardRequest createCardRequest = CardFactory.validAdminCard();
 
-        ValidatableResponse response = cardClient.createCard(getAccessToken(), createCardRequest)
+        CardDto cardDto = cardClient.createCard(getAccessToken(), createCardRequest)
                 .then()
-                .spec(Specs.spec(201));
+                .statusCode(201)
+                .extract().as(CardDto.class);
 
-        long cardId = response.extract().jsonPath().getLong("id");
-        cleanExtension.addCardToDelete(cardId);
+        cleanExtension.addCardToDelete(cardDto.id());
+        SoftAssertions.assertSoftly(softly -> {
+            softly.assertThat(cardDto.cardNumber()).isEqualTo("**** **** **** " + createCardRequest.getCardNumber().substring(12));
+            softly.assertThat(cardDto.balance()).isEqualByComparingTo(createCardRequest.getBalance());
+            softly.assertThat(cardDto.userId()).isEqualTo(createCardRequest.getUserId());
+        });
 
-        response.body("cardNumber", equalTo("**** **** **** " + createCardRequest.getCardNumber().substring(12)))
-                .body("balance", equalTo(createCardRequest.getBalance()))
-                .body("userId", equalTo(BigInteger.valueOf(createCardRequest.getUserId())));
     }
 
 
+    @Story("Валидация данных карты")
+    @DisplayName("400 при некорректных данных карты")
     @ParameterizedTest(name = "Ошибка при: {0}")
     @MethodSource("invalidCardData")
     void shouldReturn400WhenCardDataIsInvalid(String description, CreateCardRequest createCardRequest, String expectedErrorMessage) {
@@ -46,8 +56,10 @@ public class CardTest extends BaseApiTest {
         cardClient.createCard(getAccessToken(), createCardRequest)
                 .then()
                 .spec(Specs.spec(400))
+                .log().all()
                 .body("title", equalTo("Invalid payload request"))
                 .body("errors[0].message", equalTo(expectedErrorMessage));
+
     }
 
     private static Stream<Arguments> invalidCardData() {
@@ -67,7 +79,6 @@ public class CardTest extends BaseApiTest {
                         CardFactory.card().balance(null).build(),
                         "не должно равняться null"
                 )
-
         );
     }
 

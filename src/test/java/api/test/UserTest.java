@@ -4,10 +4,15 @@ import api.client.AuthClient;
 import api.client.Specs;
 import api.client.UserClient;
 import api.data.factory.UserFactory;
+import api.data.fixture.UserFixture;
 import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
 
-import io.restassured.response.ValidatableResponse;
+import api.dto.UserDto;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -18,62 +23,60 @@ import java.util.stream.Stream;
 
 import static org.hamcrest.Matchers.*;
 
-
+@Epic("Bank REST API")
+@Feature("Управление пользователями")
 public class UserTest extends BaseApiTest{
 
     private final UserClient userClient = new UserClient();
     private final AuthClient authClient = new AuthClient();
+    private final UserFixture userFixture = new UserFixture();
 
 
     @Test
+    @Story("Создание пользователя")
+    @DisplayName("Успешное создание пользователя")
     void shouldCreateUserWhenDataIsValid() {
 
         CreateUserRequest createUserRequest = UserFactory.validUser();
-
-        ValidatableResponse response = userClient.createUser(createUserRequest)
+        UserDto user = userClient.createUser(createUserRequest)
                 .then()
-                .spec(Specs.spec(201));
-        long userId = response.extract().jsonPath().getLong("id");
-        cleanExtension.addUserToDelete(userId);
-
-        response.body("firstname", equalTo(createUserRequest.getFirstname()))
-                .body("lastname", equalTo(createUserRequest.getLastname()))
-                .body("email", equalTo(createUserRequest.getEmail()));
-
-
+                .statusCode(201)
+                .extract().as(UserDto.class);
+        cleanExtension.addUserToDelete(user.id());
+        SoftAssertions.assertSoftly(
+                softly -> {
+                    softly.assertThat(user.firstname()).isEqualTo(createUserRequest.getFirstname());
+                    softly.assertThat(user.lastname()).isEqualTo(createUserRequest.getLastname());
+                    softly.assertThat(user.email()).isEqualTo(createUserRequest.getEmail());
+                }
+        );
     }
 
+    @Story("Создание пользователя")
     @Test
+    @DisplayName("Ошибка при создании пользователя с существующим email")
     void shouldReturnErrorWhenEmailAlreadyExists() {
 
         CreateUserRequest createUserRequest = UserFactory.validUser();
-        String email = createUserRequest.getEmail();
-
-        long userId = userClient.createUser(createUserRequest)
-                .then()
-                .spec(Specs.spec(201))
-                .extract().jsonPath().getLong("id");
+        long userId = userFixture.createUser(createUserRequest);
         cleanExtension.addUserToDelete(userId);
 
         userClient.createUser(createUserRequest)
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", equalTo("Email already exists"))
-                .body("email", equalTo(email));
+                .body("email", equalTo(createUserRequest.getEmail()));
 
 
     }
 
+    @Story("Удаление пользователя")
     @Test
+    @DisplayName("Пользователь не может войти после удаления аккаунта")
     void shouldNotLoginAfterUserDeleted() {
 
         CreateUserRequest createUserRequest = UserFactory.validUser();
-
-        long userId = userClient.createUser(createUserRequest)
-                .then()
-                .spec(Specs.spec(201))
-                .extract().jsonPath().getLong("id");
-
+        long userId = userFixture.createUser(createUserRequest);
         cleanExtension.addUserToDelete(userId);
 
         authClient.auth(new LoginRequest(createUserRequest.getEmail(), createUserRequest.getPassword()))
@@ -91,8 +94,10 @@ public class UserTest extends BaseApiTest{
     }
 
 
+    @Story("Валидация данных пользователя")
     @ParameterizedTest(name = "Error in : {0}")
     @MethodSource("invalidUserData")
+    @DisplayName("400 при некорректных данных пользователя")
     void shouldReturn400WhenUserDataIsInvalid(String description, CreateUserRequest createUserRequest, String message) {
         userClient.createUser(createUserRequest)
                 .then()

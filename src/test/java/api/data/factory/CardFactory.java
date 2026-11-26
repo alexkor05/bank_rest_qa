@@ -4,14 +4,13 @@ package api.data.factory;
 import api.config.Config;
 import api.dto.CreateCardRequest;
 import api.dto.Status;
-import com.github.javafaker.CreditCardType;
 import com.github.javafaker.Faker;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class CardFactory {
-    private static final Faker FAKER = new Faker();
+    private static final Faker faker = new Faker();
     private static final long DEFAULT_USER_ID = Long.parseLong(Config.get("admin.testId"));
 
 
@@ -24,7 +23,7 @@ public class CardFactory {
     }
 
     public static class CardBuilder {
-        private String cardNumber = FAKER.finance().creditCard(CreditCardType.JCB).replaceAll("-", "");
+        private String cardNumber = faker.number().digits(16);
         private LocalDate expiryDate = LocalDate.now().plusYears(4);
         private BigDecimal balance = BigDecimal.valueOf(1000.02);
         private Status status = Status.ACTIVE;
