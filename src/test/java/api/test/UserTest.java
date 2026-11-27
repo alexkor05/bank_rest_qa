@@ -43,6 +43,7 @@ public class UserTest extends BaseApiTest{
                 .statusCode(201)
                 .extract().as(UserDto.class);
         cleanExtension.addUserToDelete(user.id());
+
         SoftAssertions.assertSoftly(
                 softly -> {
                     softly.assertThat(user.firstname()).isEqualTo(createUserRequest.getFirstname());
