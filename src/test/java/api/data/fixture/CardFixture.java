@@ -2,6 +2,7 @@ package api.data.fixture;
 
 import api.client.CardClient;
 import api.dto.CreateCardRequest;
+import io.qameta.allure.Step;
 
 public class CardFixture {
     private CardClient cardClient = new CardClient();
@@ -11,6 +12,7 @@ public class CardFixture {
         this.accessToken = accessToken;
     }
 
+    @Step("Фикстура: создать карту")
     public long createCard(CreateCardRequest createCardRequest) {
         return cardClient.createCard(accessToken, createCardRequest)
                 .then()

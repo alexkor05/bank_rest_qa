@@ -1,7 +1,6 @@
 package api.data.factory;
 
 
-import api.config.Config;
 import api.dto.CreateCardRequest;
 import api.dto.Status;
 import com.github.javafaker.Faker;
@@ -11,15 +10,13 @@ import java.time.LocalDate;
 
 public class CardFactory {
     private static final Faker faker = new Faker();
-    private static final long DEFAULT_USER_ID = Long.parseLong(Config.get("admin.testId"));
 
-
-    public static CreateCardRequest validAdminCard(){
-        return card().build();
+    public static CreateCardRequest validCard(long userId){
+        return cardBuilder(userId).build();
     }
 
-    public static CardBuilder card() {
-        return new CardBuilder();
+    public static CardBuilder cardBuilder(long userId) {
+        return new CardBuilder(userId);
     }
 
     public static class CardBuilder {
@@ -27,7 +24,11 @@ public class CardFactory {
         private LocalDate expiryDate = LocalDate.now().plusYears(4);
         private BigDecimal balance = BigDecimal.valueOf(1000.02);
         private Status status = Status.ACTIVE;
-        private long userId = DEFAULT_USER_ID;
+        private long userId;
+
+        public CardBuilder(long userId) {
+            this.userId = userId;
+        }
 
         public CardBuilder cardNumber(String cardNumber) {
             this.cardNumber = cardNumber;
@@ -46,11 +47,6 @@ public class CardFactory {
 
         public CardBuilder status(Status status) {
             this.status = status;
-            return this;
-        }
-
-        public CardBuilder userId(long userId) {
-            this.userId = userId;
             return this;
         }
 

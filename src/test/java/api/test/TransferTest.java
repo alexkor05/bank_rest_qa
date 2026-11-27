@@ -23,13 +23,10 @@ import java.util.stream.Stream;
 public class TransferTest extends BaseApiTest{
     private static CardFixture cardFixture;
     private UserFixture userFixture= new UserFixture();
-
     private static CardClient cardClient = new CardClient();
 
     private long fromCardId;
     private long toCardId;
-    private long anotherUserCardId;
-
 
 
     @BeforeAll
@@ -39,28 +36,20 @@ public class TransferTest extends BaseApiTest{
 
     @BeforeEach
     public void beforeEach() {
-        fromCardId = cardFixture.createCard(CardFactory.validAdminCard());
+        fromCardId = cardFixture.createCard(CardFactory.validCard(getAdminId()));
         cleanExtension.addCardToDelete(fromCardId);
 
-        toCardId = cardFixture.createCard(CardFactory.validAdminCard());
+        toCardId = cardFixture.createCard(CardFactory.validCard(getAdminId()));
         cleanExtension.addCardToDelete(toCardId);
-
-        long anotherUser = userFixture.createUser(UserFactory.validUser());
-        cleanExtension.addUserToDelete(anotherUser);
-
-        anotherUserCardId = cardFixture.createCard(CardFactory.card().userId(anotherUser).build());
-        cleanExtension.addCardToDelete(anotherUserCardId);
-
-
     }
 
+    @Step("Получить баланс карты id={id}")
     private BigDecimal getBalance(String token, long id) {
         return cardClient.getCard(token, id)
                 .then()
                 .spec(Specs.spec(200))
                 .extract().jsonPath().getObject("balance", BigDecimal.class);
     }
-
 
     @Story("Перевод между своими картами")
     @Severity(SeverityLevel.CRITICAL)
@@ -116,6 +105,12 @@ public class TransferTest extends BaseApiTest{
     @DisplayName("Перевод на карту другого пользователя")
     @Description("Нельзя перевести деньги на карту, владельцем которой не являешься")
     public void shouldReturn403WhenTransferToAnotherUsersCard() {
+        long anotherUser = userFixture.createUser(UserFactory.validUser());
+        cleanExtension.addUserToDelete(anotherUser);
+
+        long anotherUserCardId = cardFixture.createCard(CardFactory.cardBuilder(anotherUser).build());
+        cleanExtension.addCardToDelete(anotherUserCardId);
+
         cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, anotherUserCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(403))
@@ -127,14 +122,15 @@ public class TransferTest extends BaseApiTest{
     @Test
     @DisplayName("Перевод на несуществующую карту")
     public void shouldReturn404WhenTransferToNonExistingCard() {
-        long deletedCardId = cardFixture.createCard(CardFactory.validAdminCard());
+        long deletedCardId = cardFixture.createCard(CardFactory.validCard(getAdminId()));
         cleanExtension.addCardToDelete(deletedCardId);
 
         cardClient.deleteCard(getAccessToken(), deletedCardId)
                 .then()
                 .statusCode(204);
 
-        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, deletedCardId, BigDecimal.valueOf(100)))
+        cardClient.makeTransfer(getAccessToken(),
+                        new TransferRequest(fromCardId, deletedCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(404))
                 .body("title", Matchers.equalTo("Resource not found"));
@@ -144,15 +140,16 @@ public class TransferTest extends BaseApiTest{
     @ParameterizedTest(name = "Ошибка при: {0}")
     @MethodSource("notActiveCardData")
     @DisplayName("Перевод по заблокированной или просроченной карте")
-    public void shouldRejectTransferWhenCardIsNotActive(String description,
-                                                        Status fromCardStatus,
-                                                        Status toCardStatus,
-                                                        String expectedErrorMessage) {
+    public void shouldRejectTransferWhenCardIsNotActive( @Param(name = "Описание") String description,
+                                                        @Param(name = "Статус карты, с котрой переводят") Status fromCardStatus,
+                                                        @Param(name = "Статус карты, на которую переводят") Status toCardStatus,
+                                                        @Param(name = "Ожидаемая ошибка") String expectedErrorMessage) {
 
-        long senderCardId = cardFixture.createCard(CardFactory.card().status(fromCardStatus).build());
+        long senderCardId = cardFixture.createCard(CardFactory.cardBuilder(getAdminId()).status(fromCardStatus).build());
         cleanExtension.addCardToDelete(senderCardId);
-        long recipientCardId = cardFixture.createCard(CardFactory.card().status(toCardStatus).build());
+        long recipientCardId = cardFixture.createCard(CardFactory.cardBuilder(getAdminId()).status(toCardStatus).build());
         cleanExtension.addCardToDelete(recipientCardId);
+
 
         cardClient.makeTransfer(getAccessToken(), new TransferRequest(senderCardId, recipientCardId, BigDecimal.valueOf(100)))
                 .then()

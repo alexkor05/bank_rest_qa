@@ -1,9 +1,9 @@
 package api.extension;
 
-import api.auth.TokenProvider;
+import api.auth.AdminProvider;
 import api.client.CardClient;
 import api.client.UserClient;
-import org.hamcrest.Matchers;
+import io.qameta.allure.Step;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -26,21 +26,22 @@ public class CleanExtension implements BeforeEachCallback, AfterEachCallback {
     }
 
 
+    @Step("Очистка тестовых данных после теста")
     @Override
     public void afterEach(ExtensionContext context) throws Exception {
         ExtensionContext.Store store = context.getRoot()
                 .getStore(AdminExtension.NAMESPACE);
 
-        TokenProvider tokenProvider = store.get(AdminExtension.TOKEN_PROVIDER_KEY, TokenProvider.class);
+        AdminProvider adminProvider = store.get(AdminExtension.ADMIN_PROVIDER_KEY, AdminProvider.class);
 
 
         for (Long id : cardsToDelete) {
-            cardClient.deleteCard(tokenProvider.getAccessToken(), id)
+            cardClient.deleteCard(adminProvider.getAccessToken(), id)
                     .then()
                     .statusCode(anyOf(is(204), is(404)));
         }
         for (Long id : usersToDelete) {
-            userClient.deleteUser(tokenProvider.getAccessToken(), id)
+            userClient.deleteUser(adminProvider.getAccessToken(), id)
                     .then()
                     .statusCode(anyOf(is(204), is(404)));
         }

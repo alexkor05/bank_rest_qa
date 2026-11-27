@@ -41,4 +41,12 @@ public class TransferRequest {
         this.amount = amount;
     }
 
+    @Override
+    public String toString() {
+        return "TransferRequest{" +
+                "fromCardId=" + fromCardId +
+                ", toCardId=" + toCardId +
+                ", amount=" + amount +
+                '}';
+    }
 }

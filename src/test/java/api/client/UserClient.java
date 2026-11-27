@@ -1,6 +1,7 @@
 package api.client;
 
 import api.dto.CreateUserRequest;
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
@@ -8,6 +9,7 @@ import static io.restassured.RestAssured.given;
 
 public class UserClient {
 
+    @Step("POST /api/users — создать пользователя")
     public Response createUser(CreateUserRequest createUserRequest) {
         return given()
                 .contentType(ContentType.JSON)
@@ -16,6 +18,7 @@ public class UserClient {
                 .post("/api/users");
     }
 
+    @Step("GET /api/users/{id} — получить пользователя {id}")
     public Response getUserById(String token, long id) {
         return given()
                 .contentType(ContentType.JSON)
@@ -24,6 +27,7 @@ public class UserClient {
                 .get("/api/users/" + id);
     }
 
+    @Step("DELETE /api/users/{id} — удалить пользователя {id}")
     public Response deleteUser(String token, long id) {
         return given()
                 .contentType(ContentType.JSON)

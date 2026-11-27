@@ -29,8 +29,7 @@ public class CardTest extends BaseApiTest {
     @Story("Создание карты")
     @DisplayName("Успешное создание карты")
     void shouldCreateCardWhenDataIsValid() {
-
-        CreateCardRequest createCardRequest = CardFactory.validAdminCard();
+        CreateCardRequest createCardRequest = CardFactory.validCard(getAdminId());
 
         CardDto cardDto = cardClient.createCard(getAccessToken(), createCardRequest)
                 .then()
@@ -66,17 +65,17 @@ public class CardTest extends BaseApiTest {
         return Stream.of(
                 Arguments.of(
                         "Номер карты меньше 16 символов",
-                        CardFactory.card().cardNumber("123").build(),
+                        CardFactory.cardBuilder(getAdminId()).cardNumber("123").build(),
                         "размер должен находиться в диапазоне от 16 до 16"
                 ),
                 Arguments.of(
                         "Дата истечения срока карты в прошлом",
-                        CardFactory.card().expiryDate(LocalDate.now().minusYears(2)).build(),
+                        CardFactory.cardBuilder(getAdminId()).expiryDate(LocalDate.now().minusYears(2)).build(),
                         "должно содержать дату, которая еще не наступила"
                 ),
                 Arguments.of(
                         "Баланс равен null",
-                        CardFactory.card().balance(null).build(),
+                        CardFactory.cardBuilder(getAdminId()).balance(null).build(),
                         "не должно равняться null"
                 )
         );
