@@ -22,7 +22,7 @@ pipeline {
         DOCKER_NETWORK = 'bank_rest_qa_default'
 
         APP_REPO = 'https://github.com/alexkor05/bank_rest-main.git'
-        APP_BRANCH = 'main'
+        APP_BRANCH = 'master'
 
         APP_URL = 'http://localhost:8080'
     }
