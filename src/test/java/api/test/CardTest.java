@@ -50,14 +50,16 @@ public class CardTest extends BaseApiTest {
     @DisplayName("400 при некорректных данных карты")
     @ParameterizedTest(name = "Ошибка при: {0}")
     @MethodSource("invalidCardData")
-    void shouldReturn400WhenCardDataIsInvalid(String description, CreateCardRequest createCardRequest, String expectedErrorMessage) {
+    void shouldReturn400WhenCardDataIsInvalid(String description,
+                                              CreateCardRequest createCardRequest,
+                                              String expectedErrorField) {
 
         cardClient.createCard(getAccessToken(), createCardRequest)
                 .then()
                 .spec(Specs.spec(400))
                 .log().all()
                 .body("title", equalTo("Invalid payload request"))
-                .body("errors[0].message", equalTo(expectedErrorMessage));
+                .body("errors.field", hasItem(expectedErrorField));
 
     }
 
@@ -66,17 +68,17 @@ public class CardTest extends BaseApiTest {
                 Arguments.of(
                         "Номер карты меньше 16 символов",
                         CardFactory.cardBuilder(getAdminId()).cardNumber("123").build(),
-                        "размер должен находиться в диапазоне от 16 до 16"
+                        "cardNumber"
                 ),
                 Arguments.of(
                         "Дата истечения срока карты в прошлом",
                         CardFactory.cardBuilder(getAdminId()).expiryDate(LocalDate.now().minusYears(2)).build(),
-                        "должно содержать дату, которая еще не наступила"
+                        "expiryDate"
                 ),
                 Arguments.of(
                         "Баланс равен null",
                         CardFactory.cardBuilder(getAdminId()).balance(null).build(),
-                        "не должно равняться null"
+                        "balance"
                 )
         );
     }

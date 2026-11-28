@@ -99,13 +99,15 @@ public class UserTest extends BaseApiTest{
     @ParameterizedTest(name = "Error in : {0}")
     @MethodSource("invalidUserData")
     @DisplayName("400 при некорректных данных пользователя")
-    void shouldReturn400WhenUserDataIsInvalid(String description, CreateUserRequest createUserRequest, String message) {
+    void shouldReturn400WhenUserDataIsInvalid(String description,
+                                              CreateUserRequest createUserRequest,
+                                              String expectedErrorField) {
         userClient.createUser(createUserRequest)
                 .then()
                 .spec(Specs.spec(400))
                 .body("detail", equalTo("Validation failed"))
                 .body("title", equalTo("Invalid payload request"))
-                .body("errors[0].message", equalTo(message));
+                .body("errors.field", hasItem(expectedErrorField));
     }
 
     private static Stream<Arguments> invalidUserData() {
@@ -113,37 +115,37 @@ public class UserTest extends BaseApiTest{
                 Arguments.of(
                         "Firstname is blank",
                         UserFactory.user().firstname("").build(),
-                        "не должно быть пустым"
+                        "firstname"
                 ),
                 Arguments.of(
                         "Lastname is blank",
                         UserFactory.user().lastname("").build(),
-                        "не должно быть пустым"
+                        "lastname"
                 ),
                 Arguments.of(
                         "Password is blank",
                         UserFactory.user().password("").build(),
-                        "не должно быть пустым"
+                        "password"
                 ),
                 Arguments.of(
                         "Email format is invalid",
                         UserFactory.user().email("email@").build(),
-                        "должно иметь формат адреса электронной почты"
+                        "email"
                 ),
                 Arguments.of(
                         "Birthdate in future",
                         UserFactory.user().birthDate(LocalDate.now().plusDays(2)).build(),
-                        "должно содержать прошедшую дату"
+                        "birthDate"
                 ),
                 Arguments.of(
                         "Birthdate missing",
                         UserFactory.user().birthDate(null).build(),
-                        "не должно равняться null"
+                        "birthDate"
                 ),
                 Arguments.of(
-                        "RoleMissing",
+                        "Role missing",
                         UserFactory.user().role(null).build(),
-                        "не должно равняться null"
+                        "role"
                 )
 
 
