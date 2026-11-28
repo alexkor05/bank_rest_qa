@@ -88,14 +88,21 @@ jobs:
         working-directory: qa
         run: mvn -B test
 
-      - name: Publish Allure report
+      - name: Generate Allure report
         if: always()
-        uses: simple-elf/allure-report-action@v1.9
+        working-directory: qa
+        run: mvn -B allure:report
+
+      - name: Deploy Allure report to GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          allure_results: qa/target/allure-results
-          allure_report: allure-report
-          allure_history: allure-history
-          keep_reports: 20
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: qa/target/site/allure-maven
+          destination_dir: allure-report
+          keep_files: true
+
+
 
 
       - name: Upload Allure results
