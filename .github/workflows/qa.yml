@@ -57,8 +57,8 @@ jobs:
       - name: Start app
         working-directory: app
         env:
-          DB_USERNAME: qa
-          DB_PASSWORD: qa
+          DB_USERNAME: postgres
+          DB_PASSWORD: korobov
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           SECURITY_CARD_PASS: ${{ secrets.SECURITY_CARD_PASS }}
           SECURITY_CARD_SALT: ${{ secrets.SECURITY_CARD_SALT }}
