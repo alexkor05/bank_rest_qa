@@ -1,5 +1,0 @@
-"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
-"broken","Sat Nov 28 17:29:00 UTC 2026","Sat Nov 28 17:29:00 UTC 2026","0","","api.test.auth.LoginTest","","api.test.auth.LoginTest","","LoginTest",""
-"broken","Sat Nov 28 17:29:00 UTC 2026","Sat Nov 28 17:29:00 UTC 2026","0","","api.test.CardTest","","api.test.CardTest","","CardTest",""
-"broken","Sat Nov 28 17:29:00 UTC 2026","Sat Nov 28 17:29:00 UTC 2026","0","","api.test.TransferTest","","api.test.TransferTest","","TransferTest",""
-"broken","Sat Nov 28 17:28:59 UTC 2026","Sat Nov 28 17:28:59 UTC 2026","3","","api.test.UserTest","","api.test.UserTest","","UserTest",""
