@@ -24,7 +24,7 @@ pipeline {
         APP_REPO = 'https://github.com/alexkor05/bank_rest-main.git'
         APP_BRANCH = 'master'
 
-        APP_URL = 'http://localhost:8080'
+        APP_URL = 'http://localhost:8081'
     }
 
     stages {
@@ -182,7 +182,7 @@ pipeline {
 
                             export JENKINS_NODE_COOKIE=dontKillMe
 
-                            nohup java -jar "$APP_JAR" --spring.profiles.active=automation > app.log 2>&1 &
+                            nohup java -jar "$APP_JAR" --spring.profiles.active=automation --server.port=8081 > app.log 2>&1 &
 
                             echo $! > app.pid
                         '''
