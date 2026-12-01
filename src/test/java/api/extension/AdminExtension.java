@@ -24,7 +24,7 @@ public class AdminExtension implements BeforeAllCallback {
         adminProvider.init();
     }
 
-    public String getAccessToken() {
+    public String getAdminAccessToken() {
         return adminProvider.getAccessToken();
     }
     public long getAdminId() {

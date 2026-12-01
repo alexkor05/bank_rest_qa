@@ -1,4 +1,4 @@
-package api.dto;
+package api.dto.auth;
 
 public class AuthResponse {
     String accessToken;

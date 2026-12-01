@@ -1,8 +1,8 @@
 package api.data.fixture;
 
 import api.client.AuthClient;
-import api.dto.AuthResponse;
-import api.dto.LoginRequest;
+import api.dto.auth.AuthResponse;
+import api.dto.auth.LoginRequest;
 import io.qameta.allure.Step;
 
 public class AuthFixture {

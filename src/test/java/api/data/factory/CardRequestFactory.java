@@ -1,7 +1,7 @@
 package api.data.factory;
 
-import api.dto.CardRequestInfo;
-import api.dto.RequestType;
+import api.dto.card.request.CardRequestInfo;
+import api.dto.card.RequestType;
 
 public class CardRequestFactory {
 

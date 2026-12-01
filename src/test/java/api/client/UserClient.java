@@ -1,6 +1,6 @@
 package api.client;
 
-import api.dto.CreateUserRequest;
+import api.dto.card.CreateUserRequest;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

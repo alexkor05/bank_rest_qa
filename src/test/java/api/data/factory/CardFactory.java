@@ -1,8 +1,8 @@
 package api.data.factory;
 
 
-import api.dto.CreateCardRequest;
-import api.dto.Status;
+import api.dto.card.CreateCardRequest;
+import api.dto.card.Status;
 import com.github.javafaker.Faker;
 
 import java.math.BigDecimal;

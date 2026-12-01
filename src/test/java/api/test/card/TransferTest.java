@@ -1,4 +1,4 @@
-package api.test;
+package api.test.card;
 
 
 import api.client.CardClient;
@@ -7,7 +7,9 @@ import api.data.factory.CardFactory;
 import api.data.factory.UserFactory;
 import api.data.fixture.CardFixture;
 import api.data.fixture.UserFixture;
-import api.dto.*;
+import api.dto.card.Status;
+import api.dto.card.TransferRequest;
+import api.test.BaseApiTest;
 import io.qameta.allure.*;
 import org.assertj.core.api.Assertions;
 import org.hamcrest.Matchers;
@@ -20,7 +22,7 @@ import java.util.stream.Stream;
 
 @Epic("Bank REST API")
 @Feature("Денежные переводы")
-public class TransferTest extends BaseApiTest{
+public class TransferTest extends BaseApiTest {
     private static CardFixture cardFixture;
     private UserFixture userFixture= new UserFixture();
     private static CardClient cardClient = new CardClient();
@@ -31,7 +33,7 @@ public class TransferTest extends BaseApiTest{
 
     @BeforeAll
     static void init() {
-        cardFixture = new CardFixture(getAccessToken());
+        cardFixture = new CardFixture(getAdminAccessToken());
     }
 
     @BeforeEach
@@ -58,15 +60,15 @@ public class TransferTest extends BaseApiTest{
     @Description("Баланс отправителя уменьшается на сумму перевода, баланс получателя увеличивается на неё же")
     public void shouldTransferMoneyBetweenCards() {
         BigDecimal amount = BigDecimal.valueOf(100);
-        BigDecimal senderBalanceBeforeTransfer = getBalance(getAccessToken(), fromCardId);
-        BigDecimal recipientBalanceBeforeTransfer = getBalance(getAccessToken(), toCardId);
+        BigDecimal senderBalanceBeforeTransfer = getBalance(getAdminAccessToken(), fromCardId);
+        BigDecimal recipientBalanceBeforeTransfer = getBalance(getAdminAccessToken(), toCardId);
 
-        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(getAdminAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(204));
 
-        BigDecimal senderBalanceAfterTransfer = getBalance(getAccessToken(), fromCardId);
-        BigDecimal recipientBalanceAfterTransfer = getBalance(getAccessToken(), toCardId);
+        BigDecimal senderBalanceAfterTransfer = getBalance(getAdminAccessToken(), fromCardId);
+        BigDecimal recipientBalanceAfterTransfer = getBalance(getAdminAccessToken(), toCardId);
 
         Assertions.assertThat(senderBalanceBeforeTransfer.subtract(amount)).isEqualByComparingTo(senderBalanceAfterTransfer);
         Assertions.assertThat(recipientBalanceBeforeTransfer.add(amount)).isEqualByComparingTo(recipientBalanceAfterTransfer);
@@ -81,7 +83,7 @@ public class TransferTest extends BaseApiTest{
     public void shouldRejectTransferWhenInsufficientFunds() {
         BigDecimal amount = BigDecimal.valueOf(2000000);
 
-        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
+        cardClient.makeTransfer(getAdminAccessToken(), new TransferRequest(fromCardId, toCardId, amount))
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", Matchers.equalTo("Insufficient funds"));
@@ -111,7 +113,7 @@ public class TransferTest extends BaseApiTest{
         long anotherUserCardId = cardFixture.createCard(CardFactory.cardBuilder(anotherUser).build());
         cleanExtension.addCardToDelete(anotherUserCardId);
 
-        cardClient.makeTransfer(getAccessToken(), new TransferRequest(fromCardId, anotherUserCardId, BigDecimal.valueOf(100)))
+        cardClient.makeTransfer(getAdminAccessToken(), new TransferRequest(fromCardId, anotherUserCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(403))
                 .body("title", Matchers.equalTo("User not owner provided card"));
@@ -125,11 +127,11 @@ public class TransferTest extends BaseApiTest{
         long deletedCardId = cardFixture.createCard(CardFactory.validCard(getAdminId()));
         cleanExtension.addCardToDelete(deletedCardId);
 
-        cardClient.deleteCard(getAccessToken(), deletedCardId)
+        cardClient.deleteCard(getAdminAccessToken(), deletedCardId)
                 .then()
                 .statusCode(204);
 
-        cardClient.makeTransfer(getAccessToken(),
+        cardClient.makeTransfer(getAdminAccessToken(),
                         new TransferRequest(fromCardId, deletedCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(404))
@@ -151,7 +153,7 @@ public class TransferTest extends BaseApiTest{
         cleanExtension.addCardToDelete(recipientCardId);
 
 
-        cardClient.makeTransfer(getAccessToken(), new TransferRequest(senderCardId, recipientCardId, BigDecimal.valueOf(100)))
+        cardClient.makeTransfer(getAdminAccessToken(), new TransferRequest(senderCardId, recipientCardId, BigDecimal.valueOf(100)))
                 .then()
                 .spec(Specs.spec(400))
                 .body("title", Matchers.equalTo("Card is not active"))

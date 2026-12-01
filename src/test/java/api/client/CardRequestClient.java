@@ -1,6 +1,7 @@
 package api.client;
 
-import api.dto.CardRequestInfo;
+import api.dto.card.request.CardRequestInfo;
+import api.dto.card.request.ProcessCardRequestDto;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -26,5 +27,15 @@ public class CardRequestClient {
                 .header("Authorization", "Bearer " + token)
                 .when()
                 .get("/api/cards/requests");
+    }
+
+    @Step("PUT /api/admin/cards/requests - обработка заявки")
+    public Response processRequest(String token, ProcessCardRequestDto processRequestDto) {
+        return given()
+                .contentType(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .body(processRequestDto)
+                .when()
+                .put("/api/admin/cards/requests");
     }
 }

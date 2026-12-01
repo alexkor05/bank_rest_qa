@@ -1,4 +1,4 @@
-package api.dto;
+package api.dto.user;
 
 public enum Role {
     USER, ADMIN

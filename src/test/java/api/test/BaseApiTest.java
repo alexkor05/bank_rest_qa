@@ -24,8 +24,8 @@ public abstract class BaseApiTest {
     protected CleanExtension cleanExtension = new CleanExtension();
 
 
-    public static String getAccessToken() {
-        return adminExtension.getAccessToken();
+    public static String getAdminAccessToken() {
+        return adminExtension.getAdminAccessToken();
     }
     public static long getAdminId() {
         return adminExtension.getAdminId();

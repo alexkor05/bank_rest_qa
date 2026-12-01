@@ -8,7 +8,9 @@ import api.data.fixture.AuthFixture;
 import api.data.fixture.CardFixture;
 import api.data.fixture.CardRequestFixture;
 import api.data.fixture.UserFixture;
-import api.dto.*;
+import api.dto.card.*;
+import api.dto.card.request.CardRequestDto;
+import api.dto.card.request.CardRequestInfo;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -24,7 +26,7 @@ import static org.assertj.core.api.Assertions.*;
 @Epic("Bank REST API")
 @Feature("Создание и просмотр заявок пользователем")
 public class UserCardRequestTest extends BaseApiTest {
-    private final CardFixture cardFixture = new CardFixture(getAccessToken());
+    private final CardFixture cardFixture = new CardFixture(getAdminAccessToken());
     private final static UserFixture userFixture = new UserFixture();
     private final static AuthFixture authFixture = new AuthFixture();
     private final CardRequestClient cardRequestClient = new CardRequestClient();
@@ -56,7 +58,7 @@ public class UserCardRequestTest extends BaseApiTest {
 
     @AfterAll
     public static void clean() {
-        userFixture.deleteUser(getAccessToken(), userId);
+        userFixture.deleteUser(getAdminAccessToken(), userId);
     }
 
 

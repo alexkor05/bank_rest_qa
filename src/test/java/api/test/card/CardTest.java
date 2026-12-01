@@ -4,7 +4,8 @@ package api.test.card;
 import api.client.CardClient;
 import api.client.Specs;
 import api.data.factory.CardFactory;
-import api.dto.*;
+import api.dto.card.CardDto;
+import api.dto.card.CreateCardRequest;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -32,7 +33,7 @@ public class CardTest extends BaseApiTest {
     void shouldCreateCardWhenDataIsValid() {
         CreateCardRequest createCardRequest = CardFactory.validCard(getAdminId());
 
-        CardDto cardDto = cardClient.createCard(getAccessToken(), createCardRequest)
+        CardDto cardDto = cardClient.createCard(getAdminAccessToken(), createCardRequest)
                 .then()
                 .statusCode(201)
                 .extract().as(CardDto.class);
@@ -55,7 +56,7 @@ public class CardTest extends BaseApiTest {
                                               CreateCardRequest createCardRequest,
                                               String expectedErrorField) {
 
-        cardClient.createCard(getAccessToken(), createCardRequest)
+        cardClient.createCard(getAdminAccessToken(), createCardRequest)
                 .then()
                 .spec(Specs.spec(400))
                 .log().all()

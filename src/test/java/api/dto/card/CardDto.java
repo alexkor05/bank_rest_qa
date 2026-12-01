@@ -1,4 +1,4 @@
-package api.dto;
+package api.dto.card;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

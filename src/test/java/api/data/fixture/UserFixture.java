@@ -1,8 +1,7 @@
 package api.data.fixture;
 
 import api.client.UserClient;
-import api.data.factory.UserFactory;
-import api.dto.CreateUserRequest;
+import api.dto.card.CreateUserRequest;
 import io.qameta.allure.Step;
 
 public class UserFixture {

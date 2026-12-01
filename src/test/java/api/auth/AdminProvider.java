@@ -4,8 +4,8 @@ import api.config.Config;
 import api.data.factory.UserFactory;
 import api.data.fixture.AuthFixture;
 import api.data.fixture.UserFixture;
-import api.dto.CreateUserRequest;
-import api.dto.Role;
+import api.dto.card.CreateUserRequest;
+import api.dto.user.Role;
 import io.qameta.allure.Step;
 import org.junit.jupiter.api.extension.ExtensionContext;
 

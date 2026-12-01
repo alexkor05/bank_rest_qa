@@ -1,7 +1,7 @@
 package api.data.factory;
 
-import api.dto.CreateUserRequest;
-import api.dto.Role;
+import api.dto.card.CreateUserRequest;
+import api.dto.user.Role;
 import com.github.javafaker.Faker;
 
 import java.time.LocalDate;

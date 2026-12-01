@@ -1,7 +1,7 @@
 package api.data.fixture;
 
 import api.client.CardClient;
-import api.dto.CreateCardRequest;
+import api.dto.card.CreateCardRequest;
 import io.qameta.allure.Step;
 
 public class CardFixture {

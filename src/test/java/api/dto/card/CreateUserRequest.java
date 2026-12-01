@@ -1,4 +1,6 @@
-package api.dto;
+package api.dto.card;
+
+import api.dto.user.Role;
 
 import java.time.LocalDate;
 
