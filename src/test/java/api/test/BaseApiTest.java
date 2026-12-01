@@ -5,8 +5,6 @@ import api.extension.AdminExtension;
 import api.extension.CleanExtension;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
-import io.restassured.config.JsonConfig;
-import io.restassured.path.json.config.JsonPathConfig;
 
 import org.junit.jupiter.api.extension.RegisterExtension;
 

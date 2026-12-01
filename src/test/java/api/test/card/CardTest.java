@@ -1,10 +1,11 @@
-package api.test;
+package api.test.card;
 
 
 import api.client.CardClient;
 import api.client.Specs;
 import api.data.factory.CardFactory;
 import api.dto.*;
+import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;

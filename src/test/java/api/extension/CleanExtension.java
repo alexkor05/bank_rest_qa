@@ -16,8 +16,8 @@ import static org.hamcrest.Matchers.*;
 public class CleanExtension implements BeforeEachCallback, AfterEachCallback {
     private List<Long> usersToDelete;
     private List<Long> cardsToDelete;
-    private CardClient cardClient = new CardClient();
-    private UserClient userClient = new UserClient();
+    private final CardClient cardClient = new CardClient();
+    private final UserClient userClient = new UserClient();
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {

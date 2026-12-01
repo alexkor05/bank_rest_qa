@@ -1,4 +1,4 @@
-package api.test;
+package api.test.user;
 
 import api.client.AuthClient;
 import api.client.Specs;
@@ -9,6 +9,7 @@ import api.dto.CreateUserRequest;
 import api.dto.LoginRequest;
 
 import api.dto.UserDto;
+import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
@@ -25,7 +26,7 @@ import static org.hamcrest.Matchers.*;
 
 @Epic("Bank REST API")
 @Feature("Управление пользователями")
-public class UserTest extends BaseApiTest{
+public class UserTest extends BaseApiTest {
 
     private final UserClient userClient = new UserClient();
     private final AuthClient authClient = new AuthClient();
