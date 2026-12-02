@@ -132,6 +132,10 @@ jobs:
           forceOrphan: true
           keep_files: false
 
+          allow_empty_commit: false
+          enable_jekyll: false
+          disable_nojekyll: true
+
 
       - name: Upload Allure results
         if: always()
