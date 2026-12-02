@@ -62,10 +62,14 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           SECURITY_CARD_PASS: ${{ secrets.SECURITY_CARD_PASS }}
           SECURITY_CARD_SALT: ${{ secrets.SECURITY_CARD_SALT }}
+          SPRING_PROFILES_ACTIVE: automation
         run: |
           jar_file=$(ls bank_cards_module/target/bank_cards_module-*.jar | head -1)
-          nohup java -jar "$jar_file" --spring.profiles.active=automation > app.log 2>&1 &
+          nohup java -jar "$jar_file"  > app.log 2>&1 &
           echo "App started in background"
+#          jar_file=$(ls bank_cards_module/target/bank_cards_module-*.jar | head -1)
+#          nohup java -jar "$jar_file" --spring.profiles.active=automation > app.log 2>&1 &
+#          echo "App started in background"
 
 
       - name: Wait until app responds
