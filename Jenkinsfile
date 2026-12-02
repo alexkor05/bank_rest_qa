@@ -96,6 +96,8 @@ pipeline {
                             export SPRING_DATASOURCE_USERNAME=postgres
                             export SPRING_DATASOURCE_PASSWORD=korobov
 
+                            export SPRING_PROFILES_ACTIVE=automation
+
                             export SPRING_DATA_REDIS_HOST=redis
                             export SPRING_DATA_REDIS_PORT=6379
 
@@ -118,7 +120,6 @@ pipeline {
                             export JENKINS_NODE_COOKIE=dontKillMe
 
                             nohup java -jar "$APP_JAR" \
-                                --spring.profiles.active=automation \
                                 > app.log 2>&1 &
 
                             echo $! > app.pid
