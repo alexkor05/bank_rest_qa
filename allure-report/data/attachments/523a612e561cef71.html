@@ -1,0 +1,28 @@
+<div>POST to http://localhost:8081/api/cards/requests</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;cardId&quot;: 8,
+    &quot;requestType&quot;: &quot;BLOCK&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYW1lbC5iZWVyQGhvdG1haWwuY29tIiwiaWF0IjoxNzk2MjA4MDgzLCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiVVNFUiJ9XSwiZXhwIjoxNzk2MjExNjgzfQ.wLGM2sFm0KL3gNPZYENyYKm8oSELhZP4YPQnOLgkfZo</div>
+            <div>Accept: */*</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://localhost:8081/api/cards/requests&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYW1lbC5iZWVyQGhvdG1haWwuY29tIiwiaWF0IjoxNzk2MjA4MDgzLCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiVVNFUiJ9XSwiZXhwIjoxNzk2MjExNjgzfQ.wLGM2sFm0KL3gNPZYENyYKm8oSELhZP4YPQnOLgkfZo&#39; -H &#39;Accept: */*&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;cardId&quot;: 8,
+    &quot;requestType&quot;: &quot;BLOCK&quot;
+}&#39;
+    </div>
+
