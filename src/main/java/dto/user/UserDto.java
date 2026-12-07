@@ -1,6 +1,6 @@
-package api.dto.user;
+package dto.user;
 
-import api.dto.card.CardDto;
+import dto.card.CardDto;
 
 import java.time.LocalDate;
 import java.util.List;

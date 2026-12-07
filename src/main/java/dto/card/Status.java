@@ -1,4 +1,4 @@
-package api.dto.card;
+package dto.card;
 
 public enum Status {
     ACTIVE, BLOCKED, EXPIRED

@@ -1,11 +1,11 @@
 package api.auth;
 
 import api.config.Config;
-import api.data.factory.UserFactory;
+import factory.UserFactory;
 import api.data.fixture.AuthFixture;
 import api.data.fixture.UserFixture;
-import api.dto.card.CreateUserRequest;
-import api.dto.user.Role;
+import dto.card.CreateUserRequest;
+import dto.user.Role;
 import io.qameta.allure.Step;
 import org.junit.jupiter.api.extension.ExtensionContext;
 

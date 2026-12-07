@@ -1,7 +1,7 @@
 package api.client;
 
-import api.dto.card.CreateCardRequest;
-import api.dto.card.TransferRequest;
+import dto.card.CreateCardRequest;
+import dto.card.TransferRequest;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

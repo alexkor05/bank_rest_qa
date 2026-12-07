@@ -1,4 +1,4 @@
-package api.dto.auth;
+package dto.auth;
 
 public class LoginRequest {
     private String username;

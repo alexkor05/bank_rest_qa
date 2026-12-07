@@ -3,9 +3,9 @@ package api.test.card;
 
 import api.client.CardClient;
 import api.client.Specs;
-import api.data.factory.CardFactory;
-import api.dto.card.CardDto;
-import api.dto.card.CreateCardRequest;
+import factory.CardFactory;
+import dto.card.CardDto;
+import dto.card.CreateCardRequest;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;

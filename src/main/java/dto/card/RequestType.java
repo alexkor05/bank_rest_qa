@@ -1,4 +1,4 @@
-package api.dto.card;
+package dto.card;
 
 public enum RequestType {
     BLOCK, ACTIVATE

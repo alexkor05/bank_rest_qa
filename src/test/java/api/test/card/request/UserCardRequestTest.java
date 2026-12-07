@@ -1,16 +1,18 @@
 package api.test.card.request;
 
 import api.client.CardRequestClient;
-import api.data.factory.CardFactory;
-import api.data.factory.CardRequestFactory;
-import api.data.factory.UserFactory;
+import factory.CardFactory;
+import factory.CardRequestFactory;
+import factory.UserFactory;
 import api.data.fixture.AuthFixture;
 import api.data.fixture.CardFixture;
 import api.data.fixture.CardRequestFixture;
 import api.data.fixture.UserFixture;
-import api.dto.card.*;
-import api.dto.card.request.CardRequestDto;
-import api.dto.card.request.CardRequestInfo;
+import dto.card.CreateUserRequest;
+import dto.card.RequestType;
+import dto.card.Status;
+import dto.card.request.CardRequestDto;
+import dto.card.request.CardRequestInfo;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;

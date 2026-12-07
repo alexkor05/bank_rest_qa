@@ -1,7 +1,7 @@
 package api.client;
 
 
-import api.dto.auth.LoginRequest;
+import dto.auth.LoginRequest;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

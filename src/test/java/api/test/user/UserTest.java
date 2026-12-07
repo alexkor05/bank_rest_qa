@@ -3,12 +3,12 @@ package api.test.user;
 import api.client.AuthClient;
 import api.client.Specs;
 import api.client.UserClient;
-import api.data.factory.UserFactory;
+import factory.UserFactory;
 import api.data.fixture.UserFixture;
-import api.dto.card.CreateUserRequest;
-import api.dto.auth.LoginRequest;
+import dto.card.CreateUserRequest;
+import dto.auth.LoginRequest;
 
-import api.dto.user.UserDto;
+import dto.user.UserDto;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -43,6 +43,7 @@ public class UserTest extends BaseApiTest {
                 .then()
                 .statusCode(201)
                 .extract().as(UserDto.class);
+
         cleanExtension.addUserToDelete(user.id());
 
         SoftAssertions.assertSoftly(

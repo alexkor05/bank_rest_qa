@@ -1,4 +1,4 @@
-package api.dto.card;
+package dto.card;
 
 import java.math.BigDecimal;
 

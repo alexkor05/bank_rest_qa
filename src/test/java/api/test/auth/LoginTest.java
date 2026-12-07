@@ -2,11 +2,11 @@ package api.test.auth;
 
 import api.client.AuthClient;
 import api.client.Specs;
-import api.data.factory.UserFactory;
+import factory.UserFactory;
 import api.data.fixture.UserFixture;
-import api.dto.auth.AuthResponse;
-import api.dto.card.CreateUserRequest;
-import api.dto.auth.LoginRequest;
+import dto.auth.AuthResponse;
+import dto.card.CreateUserRequest;
+import dto.auth.LoginRequest;
 import api.test.BaseApiTest;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;

@@ -1,7 +1,7 @@
 package api.client;
 
-import api.dto.card.request.CardRequestInfo;
-import api.dto.card.request.ProcessCardRequestDto;
+import dto.card.request.CardRequestInfo;
+import dto.card.request.ProcessCardRequestDto;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

@@ -3,12 +3,12 @@ package api.test.card;
 
 import api.client.CardClient;
 import api.client.Specs;
-import api.data.factory.CardFactory;
-import api.data.factory.UserFactory;
+import factory.CardFactory;
+import factory.UserFactory;
 import api.data.fixture.CardFixture;
 import api.data.fixture.UserFixture;
-import api.dto.card.Status;
-import api.dto.card.TransferRequest;
+import dto.card.Status;
+import dto.card.TransferRequest;
 import api.test.BaseApiTest;
 import io.qameta.allure.*;
 import org.assertj.core.api.Assertions;

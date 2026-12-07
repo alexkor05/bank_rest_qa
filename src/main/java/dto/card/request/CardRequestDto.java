@@ -1,6 +1,6 @@
-package api.dto.card.request;
+package dto.card.request;
 
-import api.dto.card.RequestType;
+import dto.card.RequestType;
 
 import java.time.LocalDateTime;
 
