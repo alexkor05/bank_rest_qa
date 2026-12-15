@@ -45,7 +45,7 @@
 ### 1. Клонирование репозитория
 
 ```bash
-git clone <ссылка-на-репозиторий>
+git clone https://github.com/alexkor05/bank_rest_qa.git
 cd bank_rest_qa
 ```
 
